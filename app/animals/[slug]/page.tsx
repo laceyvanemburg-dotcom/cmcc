@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { animals, findAnimal, getChondroStatus } from "@/data/animals";
+
+export function generateStaticParams() {
+  return animals.map((animal) => ({ slug: animal.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const animal = findAnimal(slug);
+  return { title: animal ? `${animal.name} | Cow Mountain Cattle Co` : "Animal | Cow Mountain Cattle Co" };
+}
+
+function renderParent(name?: string) {
+  if (!name) return "—";
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const parent = findAnimal(slug);
+  return parent ? <Link href={`/animals/${parent.slug}`}><strong>{name}</strong></Link> : <strong>{name}</strong>;
+}
+
+export default async function AnimalDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const animal = findAnimal(slug);
+  if (!animal) notFound();
+  const isBreedingLivestock = animal.kind === "Herd" || animal.kind === "Flock";
+
+  return (
+    <main className="animal-detail">
+      <div className="detail-image">
+        <Image src={animal.image || "/animal-placeholder.svg"} alt={`${animal.name} — ${animal.color} ${animal.sex}`} width={800} height={1000} sizes="(max-width: 768px) 100vw, 50vw" priority />
+      </div>
+      <div className="detail-content">
+        <p className="eyebrow">{animal.kind === "Herd" ? "The Herd" : animal.kind === "Flock" ? "The Flock" : animal.kind}</p>
+        <h1>{animal.name}</h1>
+        <p className="detail-description">{animal.description}</p>
+        {animal.availabilityNote && <p className="detail-status">{animal.availabilityNote}</p>}
+        <dl className="detail-facts">
+          <div><dt>Sex</dt><dd>{animal.sex}</dd></div>
+          <div><dt>Born</dt><dd>{animal.birthDate}</dd></div>
+          <div><dt>Color</dt><dd>{animal.color}</dd></div>
+          {animal.price && <div><dt>Price</dt><dd>{animal.price}</dd></div>}
+          {animal.highlandPercentage && <div><dt>Highland</dt><dd>{animal.highlandPercentage}</dd></div>}
+          {animal.chondroStatus && <div><dt>Chondro status</dt><dd>{getChondroStatus(animal)}</dd></div>}
+        </dl>
+        <div className="parentage">
+          <p className="eyebrow">Pedigree</p>
+          <div><span>Sire</span>{renderParent(animal.sire)}</div>
+          <div><span>Dam</span>{renderParent(animal.dam)}</div>
+          {animal.offspring && animal.offspring.length > 0 && (
+            <div>
+              <span>Offspring</span>
+              {animal.offspring.map((name) => {
+                const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+                const calf = findAnimal(slug);
+                return calf ? <Link key={name} href={`/animals/${calf.slug}`}><strong>{name}</strong></Link> : <strong key={name}>{name}</strong>;
+              })}
+            </div>
+          )}
+        </div>
+        {animal.status === "Available" ? (
+          <a className="button-primary" href={`mailto:cowmtncattleco@gmail.com?subject=Reservation%20Inquiry:%20${encodeURIComponent(animal.name)}`}>Message to reserve</a>
+        ) : !isBreedingLivestock ? (
+          <p className="detail-status">This animal is currently {animal.status.toLowerCase()}.</p>
+        ) : null}
+        <Link className="detail-back" href={animal.kind === "Calf" ? "/available-calves" : animal.kind === "Lamb" ? "/available-lambs" : animal.kind === "Herd" ? "/herd" : "/flock"}>← Back to collection</Link>
+      </div>
+    </main>
+  );
+}

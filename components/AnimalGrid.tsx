@@ -1,0 +1,31 @@
+"use client";
+
+import { useState } from "react";
+import type { Animal, AnimalStatus } from "@/data/animals";
+import AnimalCard from "./AnimalCard";
+
+export default function AnimalGrid({ animals, title, showFilters = true }: { animals: Animal[]; title: string; showFilters?: boolean }) {
+  const [filter, setFilter] = useState<"All" | AnimalStatus>("All");
+  const filtered = !showFilters || filter === "All" ? animals : animals.filter((animal) => animal.status === filter);
+
+  return (
+    <section className="animals-section">
+      <div className="collection-heading">
+        <div>
+          <p className="eyebrow">CMCC Collection</p>
+          <h1>{title}</h1>
+        </div>
+        {showFilters && (
+          <div className="filters" aria-label="Filter animals">
+            {["All", "Available", "Reserved", "Retained"].map((option) => (
+              <button key={option} type="button" className={filter === option ? "active" : ""} onClick={() => setFilter(option as "All" | AnimalStatus)}>{option}</button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="animal-grid">
+        {filtered.map((animal) => <AnimalCard key={animal.slug} animal={animal} />)}
+      </div>
+    </section>
+  );
+}
