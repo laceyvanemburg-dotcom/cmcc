@@ -9,8 +9,9 @@ export default function AboutPage() {
     <main>
       <section className="page-hero"><p className="eyebrow">Mountain View, Arkansas</p><h1>Heritage, intention,<br />and everyday excellence.</h1></section>
       <section className="about-story">
-        <div className="about-image">
-          <Image src="/photos/AboutUs.jpeg" alt="Cow Mountain Cattle Co at home" width={800} height={1000} sizes="(max-width: 768px) 100vw, 45vw" style={{ objectFit: 'contain' }} />
+        <div className="about-gallery">
+          <div className="about-image"><Image src="/photos/AboutUs.jpeg" alt="Cow Mountain Cattle Co at home" width={1004} height={784} sizes="(max-width: 768px) 100vw, 45vw" style={{ objectFit: 'contain' }} /></div>
+          <div className="about-image"><Image src="/photos/AUSheep.jpeg" alt="Cow Mountain Cattle Co with a sheep" width={1024} height={768} sizes="(max-width: 768px) 100vw, 45vw" style={{ objectFit: 'contain' }} /></div>
         </div>
         <div><p className="eyebrow">Our story</p><h2>Raised beyond the ordinary.</h2><p>Cow Mountain Cattle Co was created around a simple belief: exceptional livestock begin with thoughtful choices. From genetics and early handling to environment and nutrition, every detail is considered.</p><p>We breed for beauty and balance, but never at the expense of disposition. The animals in our care should be sound, confident, and a genuine joy to know.</p></div>
       </section>
