@@ -116,6 +116,9 @@ button, input, textarea { font: inherit; }
 .flock-program h2 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 4vw, 54px); line-height: 1.02; font-weight: 400; }
 .flock-program article > p:last-child { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #625d55; font-size: 17px; line-height: 1.7; }
 
+.mobile-menu-button { display: none; }
+.mobile-nav { display: none; }
+
 @media (max-width: 900px) {
   .site-header { height: 78px; grid-template-columns: 1fr auto; padding: 0 20px; }.desktop-nav { display: none; }.header-inquiry { padding: 11px 13px; }.brand b { font-size: 17px; }
   .hero { height: 650px; }.hero-copy { padding: 0 24px 70px; }.hero-copy h1 { font-size: 54px; }.hero-actions { align-items: flex-start; flex-direction: column; }

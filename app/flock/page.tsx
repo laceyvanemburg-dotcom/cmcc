@@ -19,7 +19,6 @@ export default function FlockPage() {
         <p className="eyebrow">Distinctive by nature</p>
         <h2>Thoughtfully established.<br />Lovingly raised.</h2>
         <p>Our flock reflects a careful approach to temperament, fleece quality, and foundational genetics. We raise Valais sheep and Valley-Doll sheep with a commitment to sound structure and enduring character.</p>
-        <p>Notably, our F1 ewe and F5 full-blood flock ram exemplify the quality and care that defines our breeding program.</p>
       </section>
 
       <section className="flock-program">
