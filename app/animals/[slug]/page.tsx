@@ -41,6 +41,7 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           <div><dt>Sex</dt><dd>{animal.sex}</dd></div>
           <div><dt>Born</dt><dd>{animal.birthDate}</dd></div>
           <div><dt>Color</dt><dd>{animal.color}</dd></div>
+          {animal.kind === "Flock" && <div><dt>Generation</dt><dd>F1</dd></div>}
           {animal.price && <div><dt>Price</dt><dd>{animal.price}</dd></div>}
           {animal.highlandPercentage && <div><dt>Highland</dt><dd>{animal.highlandPercentage}</dd></div>}
           {animal.chondroStatus && <div><dt>Chondro status</dt><dd>{getChondroStatus(animal)}</dd></div>}

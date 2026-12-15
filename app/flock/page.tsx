@@ -2,19 +2,40 @@ import type { Metadata } from "next";
 import AnimalGrid from "@/components/AnimalGrid";
 import { flock } from "@/data/animals";
 
-export const metadata: Metadata = { title: "The Flock | Cow Mountain Cattle Co" };
+export const metadata: Metadata = {
+  title: "Valais & Valley-Doll Sheep | Cow Mountain Cattle Co",
+  description: "Valais sheep and Valley-Doll sheep thoughtfully raised in the Ozarks, including our growing United States breed-up program.",
+};
 
 export default function FlockPage() {
   return (
     <main>
-      <h1>Welcome to Our Flock</h1>
-      <p>
-        Here at Cow Mountain Cattle Co, we take pride in raising some of the finest
-        Valais and Valley-Doll sheep. Our commitment to quality and animal
-        husbandry is evident in every aspect of our farm. Browse through our
-        gallery to see the beauty and diversity of our flock.
-      </p>
-      <AnimalGrid animals={flock} title="Valais & Valley-Doll Flock" />
+      <section className="page-hero">
+        <p className="eyebrow">The CMCC Flock</p>
+        <h1>Valais sheep.<br />Valley-Doll sheep.</h1>
+      </section>
+
+      <section className="brand-intro flock-intro">
+        <p className="eyebrow">Distinctive by nature</p>
+        <h2>Thoughtfully established.<br />Lovingly raised.</h2>
+        <p>Our flock reflects a careful approach to temperament, fleece quality, and foundational genetics. We raise Valais sheep and Valley-Doll sheep with a commitment to sound structure and enduring character.</p>
+        <p>Notably, our F1 ewe and F5 full-blood flock ram exemplify the quality and care that defines our breeding program.</p>
+      </section>
+
+      <section className="flock-program">
+        <article>
+          <p className="eyebrow">Valais Sheep</p>
+          <h2>Preserving a rare heritage.</h2>
+          <p>Valais sheep are known for their expressive face, distinctive color markings, and naturally managed look. Our Valais program supports responsible breed-up efforts and the continued growth of the breed in the United States.</p>
+        </article>
+        <article>
+          <p className="eyebrow">Valley-Doll Sheep</p>
+          <h2>Intentional crossbreeding.</h2>
+          <p>Valley-Doll sheep combine Valais and Babydoll genetics. The resulting smaller-frame sheep are thoughtfully bred for disposition, conformation, fleece quality, and the future of our flock.</p>
+        </article>
+      </section>
+
+      <AnimalGrid animals={flock} title="Meet the Flock" showFilters={false} />
     </main>
   );
 }
