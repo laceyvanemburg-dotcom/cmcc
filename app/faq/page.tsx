@@ -16,7 +16,7 @@ export default function FAQPage() {
     <main>
       <section className="page-hero"><p className="eyebrow">Frequently Asked</p><h1>Questions & answers.</h1></section>
       <section className="faq-list"><div className="faq-heading"><p className="eyebrow">Before your inquiry</p><h2>Helpful details.</h2></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></section>
-      <section className="faq-contact"><p className="eyebrow">Still have a question?</p><h2>We would be glad to hear from you.</h2><a className="button-primary" href="mailto:cowmtncattleco@gmail.com?subject=CMCC%20FAQ%20Inquiry">Contact the farm</a></section>
+      <section className="faq-contact"><p className="eyebrow">Still have a question?</p><h2>We would be glad to hear from you.</h2><a className="button-primary" href="sms:+18702143865">Text the farm</a></section>
     </main>
   );
 }

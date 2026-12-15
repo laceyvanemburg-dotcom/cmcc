@@ -64,7 +64,7 @@ export default function Home() {
       <section className="home-cta">
         <p className="eyebrow light">Exceptional cattle. Intentional breeding.</p>
         <h2>Rooted in the Ozarks.<br />Raised with purpose.</h2>
-        <Link className="button-light" href="mailto:cowmtncattleco@gmail.com?subject=CMCC%20Inquiry">Begin a conversation</Link>
+        <Link className="button-light" href="sms:+18702143865">Text the farm</Link>
       </section>
     </main>
   );

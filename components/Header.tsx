@@ -50,9 +50,9 @@ export default function Header() {
 			</button>
 			<Link
 				className="header-inquiry"
-				href="mailto:cowmtncattleco@gmail.com?subject=CMCC%20Inquiry"
+				href="sms:+18702143865"
 			>
-				Inquire
+				Text us
 			</Link>
 			<nav id="mobile-navigation" className={`mobile-nav ${menuOpen ? "open" : ""}`} aria-label="Mobile navigation" onKeyDown={(event) => {
 				if (event.key === "Escape") {

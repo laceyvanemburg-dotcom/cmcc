@@ -62,7 +62,7 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           )}
         </div>
         {animal.status === "Available" ? (
-          <a className="button-primary" href={`mailto:cowmtncattleco@gmail.com?subject=Reservation%20Inquiry:%20${encodeURIComponent(animal.name)}`}>Message to reserve</a>
+          <a className="button-primary" href={`sms:+18702143865?body=${encodeURIComponent(`Hi! I’m interested in ${animal.name} at Cow Mountain Cattle Co. Is this animal still available?`)}`}>Text about {animal.name}</a>
         ) : !isBreedingLivestock ? (
           <p className="detail-status">This animal is currently {animal.status.toLowerCase()}.</p>
         ) : null}

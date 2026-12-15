@@ -16,9 +16,10 @@ export default function Footer() {
           <Link href="/faq">FAQ</Link>
         </div>
         <div>
-          <p className="footer-label">Visit</p>
+          <p className="footer-label">Contact</p>
           <p>Mountain View, Arkansas 72560</p>
-          <a href="tel:+18702143865">(870) 214-3865</a>
+          <a href="sms:+18702143865">Text us: (870) 214-3865</a>
+          <a href="tel:+18702143865">Or call the farm</a>
           <a href="mailto:cowmtncattleco@gmail.com">cowmtncattleco@gmail.com</a>
         </div>
         <div>

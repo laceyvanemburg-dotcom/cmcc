@@ -16,7 +16,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="values"><p className="eyebrow">The CMCC Difference</p><h2>Quality is never an accident.</h2><div className="value-grid"><article><span>01</span><h3>Intentional breeding</h3><p>Purposeful pairings selected for conformation, disposition, and enduring quality.</p></article><article><span>02</span><h3>Carefully selected genetics</h3><p>Every foundation animal contributes to a more balanced and thoughtful herd.</p></article><article><span>03</span><h3>Exceptional care</h3><p>Consistent handling and attentive daily care begin from the very first day.</p></article></div></section>
-      <section className="home-cta"><p className="eyebrow light">Begin the conversation</p><h2>Find the right animal<br />for your place.</h2><Link className="button-light" href="mailto:cowmtncattleco@gmail.com?subject=About%20CMCC">Contact the farm</Link></section>
+      <section className="home-cta"><p className="eyebrow light">Begin the conversation</p><h2>Find the right animal<br />for your place.</h2><Link className="button-light" href="sms:+18702143865">Text the farm</Link></section>
     </main>
   );
 }
