@@ -18,7 +18,7 @@ export default function AboutPage() {
           <h2 id="family-heading">Rooted in family. Raised with purpose.</h2>
           <p>Nestled in the hills of the Arkansas Ozarks, Cow Mountain Cattle Co. is our family-owned breeding program in Mountain View, Arkansas. Our love of distinctive livestock is woven into everyday life on the farm, from early morning feedings to welcoming each new arrival.</p>
           <p>Behind every animal is a family that genuinely loves what it does.</p>
-          <p className="family-signature">Lacey &amp; Aaron</p>
+          <p className="family-signature">Aaron, Lacey, Layla &amp; Savvy</p>
         </div>
         <div className="about-family-photo">
           <Image src="/photos/AboutUs.jpeg" alt="The family behind Cow Mountain Cattle Co" width={842} height={880} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 845px) 90vw, 760px" />
@@ -27,8 +27,8 @@ export default function AboutPage() {
       <section className="about-legacy" aria-labelledby="legacy-heading">
         <div>
           <h2 id="legacy-heading">A Legacy Carried Forward</h2>
-          <p>The story of Cow Mountain Cattle Co. began long before our first Highland calf. My maternal grandparents, Van and Sharon Rosa, raised Santa Gertrudis cattle on Cow Mountain and at their home, taking pride in exceptional genetics and their cattle breeding program.</p>
-          <p>Our Running VR brand, named for my grandfather, Van Rosa, carries their legacy forward. Today, our family continues that tradition in the Arkansas Ozarks, raising miniature Highland and HighPark cattle and a carefully selected flock of sheep.</p>
+          <p>The story of Cow Mountain Cattle Co. began long before our first Highland calf. Lacey’s maternal grandparents, Van and Sharon Rosa, raised Santa Gertrudis cattle on Cow Mountain and at their home, taking pride in exceptional genetics and their cattle breeding program.</p>
+          <p>Our Running VR brand, named for Lacey’s grandfather, Van Rosa, carries their legacy forward. Today, our family continues that tradition in the Arkansas Ozarks, raising miniature Highland and HighPark cattle and a carefully selected flock of sheep.</p>
           <p>The breeds may have changed, but our family’s commitment to quality and the land remains.</p>
         </div>
         <Image className="about-legacy-brand" src={runningVRBrand} alt="The Running VR brand, named for Van Rosa" sizes="(max-width: 700px) 70vw, 320px" />
