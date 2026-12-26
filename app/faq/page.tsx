@@ -17,11 +17,18 @@ const faqTopics = [
     ],
   },
   {
-    id: "health-pedigree",
-    title: "Health & Pedigree",
+    id: "genetics-ownership",
+    title: "Genetics & Ownership",
     questions: [
-      ["Are health records provided?", "Yes. Each animal receives the appropriate herd-health and recordkeeping attention, with documents available for the buyer."],
-      ["Can I learn more about an animal’s pedigree?", "Yes. Animal pages include sire and dam information. Retained and foundation animals remain visible for easy family reference."],
+      ["What is the difference between a miniature Highland and a HighPark?", "Highlands are known for their distinctive coat and traditional Highland characteristics. HighPark cattle incorporate Highland genetics alongside other ancestry, often resulting in distinctive white or patterned coats. We identify each animal’s documented Highland percentage and individual characteristics on its profile."],
+      ["Why do some of your cattle have 75% Highland genetics rather than 100%?", "Our breeding goals extend beyond breed percentage alone. We intentionally select genetics for disposition, conformation, coat quality, size and individual characteristics. Thoughtful crossbreeding allows us to develop distinctive miniature cattle while preserving the Highland qualities we value."],
+      ["What does chondro positive or negative mean?", "Chondro refers to an inherited condition affecting skeletal development. A single copy of certain chondrodysplasia-associated genetic variants can result in shorter stature. Responsible breeding requires careful consideration of genetic status; pairing two carriers of the same relevant variant can result in a fatal developmental condition. Confirmed results are distinguished from suspected or pending status."],
+      ["How large will my miniature calf become?", "Mature size is influenced by genetics, nutrition and individual development. Available parental measurements and genetic information can help inform expectations, but no calf’s exact mature height or weight can be guaranteed."],
+      ["What is the difference between Valais and Valley-Doll sheep?", "Our Valais program supports the breed-up of Valais sheep. Valley-Doll sheep combine Valais and Babydoll genetics with an emphasis on smaller frame, disposition, fleece and conformation. Individual generation and breed percentages are provided when documented."],
+      ["Are health and genetic records provided?", "Available health records and confirmed genetic testing information are provided to buyers. Registration and pedigree documentation vary by animal and are discussed during the purchasing process."],
+      ["Can I learn more about an animal’s pedigree?", "Individual profiles include available sire and dam information. Foundation and retained animals remain visible for pedigree reference. Additional documented information is available upon inquiry."],
+      ["Can I keep just one miniature cow or sheep?", "Cattle and sheep are social livestock and thrive with appropriate companions of their own species. We encourage prospective owners to have a companionship plan in place before bringing an animal home."],
+      ["What do miniature cattle and sheep need to thrive?", "A smaller frame does not mean smaller responsibilities. Appropriate fencing, shelter, nutrition, clean water, companionship and routine veterinary care are essential. We encourage prospective families to prepare facilities and establish a relationship with a livestock veterinarian before bringing an animal home."],
     ],
   },
 ];
