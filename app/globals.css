@@ -200,6 +200,6 @@ button, input, textarea { font: inherit; }
 
 .about-cottage-photo { display: block; width: 100%; height: auto; margin-top: 28px; }
 
-.footer-main .footer-contact-action { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(246,243,236,.4); border-radius: 3px; }
-.footer-contact-action:hover { background: var(--ivory); color: var(--charcoal); }
+.footer-main .footer-contact-action { padding: 0; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.footer-contact-action:hover { color: var(--oatmeal); text-decoration-line: underline; }
 .footer-contact-action:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
