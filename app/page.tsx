@@ -55,7 +55,7 @@ export default function Home() {
           </Link>
           <Link href="/available-lambs" className="collection-card">
             <div className="collection-image">
-              <Image src="/photos/Spring2027.PNG" alt="Coming Spring 2027 — Available Lambs" fill sizes="(max-width: 768px) 100vw, 50vw" />
+              <Image src="/photos/spring-2027.png" alt="Coming Spring 2027 — Available Lambs" fill sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             <div style={footerStyle}><p>Available Lambs</p><h3>Coming Spring 2027</h3><span>View collection →</span></div>
           </Link>

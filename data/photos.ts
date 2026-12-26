@@ -14,7 +14,7 @@ import photo11 from "@/public/photos/Oreo.jpeg";
 import photo12 from "@/public/photos/Parker.jpeg";
 import photo13 from "@/public/photos/Ranger.png";
 import photo14 from "@/public/photos/Showgirl.jpeg";
-import photo15 from "@/public/photos/Spring2027.PNG";
+import photo15 from "@/public/photos/spring-2027.png";
 import photo16 from "@/public/photos/Stetson.jpeg";
 import photo17 from "@/public/photos/belle.png";
 import photo18 from "@/public/photos/biscuit.jpeg";
@@ -58,7 +58,7 @@ export const photos: Record<string, StaticImageData> = {
   "/photos/Parker.jpeg": photo12,
   "/photos/Ranger.png": photo13,
   "/photos/Showgirl.jpeg": photo14,
-  "/photos/Spring2027.PNG": photo15,
+  "/photos/spring-2027.png": photo15,
   "/photos/Stetson.jpeg": photo16,
   "/photos/belle.png": photo17,
   "/photos/biscuit.jpeg": photo18,
