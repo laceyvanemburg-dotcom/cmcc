@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
+import runningVRBrand from "@/public/photos/running-vr-brand.png";
 
 export const metadata: Metadata = { title: "About Us" };
 
@@ -22,6 +23,15 @@ export default function AboutPage() {
         <div className="about-family-photo">
           <Image src="/photos/AboutUs.jpeg" alt="The family behind Cow Mountain Cattle Co" width={842} height={880} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 845px) 90vw, 760px" />
         </div>
+      </section>
+      <section className="about-legacy" aria-labelledby="legacy-heading">
+        <div>
+          <h2 id="legacy-heading">A Legacy Carried Forward</h2>
+          <p>The story of Cow Mountain Cattle Co. began long before our first Highland calf. My maternal grandparents, Van and Sharon Rosa, raised Santa Gertrudis cattle on Cow Mountain and at their home, taking pride in exceptional genetics and their cattle breeding program.</p>
+          <p>Our Running VR brand, named for my grandfather, Van Rosa, carries their legacy forward. Today, our family continues that tradition in the Arkansas Ozarks, raising miniature Highland and HighPark cattle and a carefully selected flock of sheep.</p>
+          <p>The breeds may have changed, but our family’s commitment to quality and the land remains.</p>
+        </div>
+        <Image className="about-legacy-brand" src={runningVRBrand} alt="The Running VR brand, named for Van Rosa" sizes="(max-width: 700px) 70vw, 320px" />
       </section>
       <div className="about-farm-life">
         <section aria-labelledby="guardians-heading">

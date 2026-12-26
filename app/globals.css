@@ -203,3 +203,10 @@ button, input, textarea { font: inherit; }
 .footer-main .footer-contact-action { padding: 0; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .footer-contact-action:hover { color: var(--oatmeal); text-decoration-line: underline; }
 .footer-contact-action:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
+
+.about-legacy { max-width: 1250px; margin: 0 auto; padding: 0 5% 90px; display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 60px; }
+.about-legacy h2 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 5vw, 58px); line-height: 1.08; font-weight: 400; }
+.about-legacy p { margin: 0 0 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.75; color: #625d55; }
+.about-legacy p:last-child { margin-bottom: 0; }
+.about-legacy-brand { display: block; width: 100%; max-width: 320px; height: auto; justify-self: center; }
+@media (max-width: 700px) { .about-legacy { grid-template-columns: 1fr; padding: 0 20px 70px; gap: 32px; } }
