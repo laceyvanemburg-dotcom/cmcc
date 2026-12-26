@@ -12,15 +12,19 @@ export default function Footer() {
           <p className="footer-label">Explore</p>
           <Link href="/available-calves">Available Calves</Link>
           <Link href="/available-lambs">Available Lambs</Link>
+          <Link href="/herd">Meet the Herd</Link>
+          <Link href="/flock">Meet the Flock</Link>
+          <Link href="/about">About Us</Link>
           <Link href="/purchasing">Purchasing</Link>
           <Link href="/faq">FAQ</Link>
         </div>
-        <div>
-          <p className="footer-label">Contact</p>
+        <div className="footer-contact">
+          <p className="footer-label">Let’s Connect</p>
           <p>Mountain View, Arkansas 72560</p>
-          <a className="footer-contact-action" href="sms:+18702143865" aria-label="Text Cow Mountain Cattle Co">Text</a>
-          <a className="footer-contact-action" href="tel:+18702143865" aria-label="Call Cow Mountain Cattle Co">Call</a>
-          <a className="footer-contact-action" href="mailto:cowmtncattleco@gmail.com" aria-label="Email Cow Mountain Cattle Co">Email</a>
+          <p className="footer-contact-intro">Interested in one of our animals? We’d love to hear from you.</p>
+          <p>Call or Text: <a className="footer-contact-action" href="tel:+18702143865">(870) 214-3865</a></p>
+          <p className="footer-phone-actions"><a className="footer-contact-action" href="tel:+18702143865">Call</a><span aria-hidden="true"> · </span><a className="footer-contact-action" href="sms:+18702143865">Text</a></p>
+          <p>Email: <a className="footer-contact-action" href="mailto:cowmtncattleco@gmail.com">cowmtncattleco@gmail.com</a></p>
         </div>
         <div>
           <p className="footer-label">Follow</p>
