@@ -10,11 +10,32 @@ export default function AboutPage() {
       <section className="page-hero"><p className="eyebrow">Mountain View, Arkansas</p><h1>Heritage, intention,<br />and everyday excellence.</h1></section>
       <section className="about-story">
         <div className="about-copy"><p className="eyebrow">Our story</p><h2>Raised beyond the ordinary.</h2><p>Cow Mountain Cattle Co was created around a simple belief: exceptional livestock begin with thoughtful choices. From genetics and early handling to environment and nutrition, every detail is considered.</p><p>We breed for beauty and balance, but never at the expense of disposition. The animals in our care should be sound, confident, and a genuine joy to know.</p></div>
-        <div className="about-gallery">
-          <div className="about-image"><Image src="/photos/AboutUs.jpeg" alt="Cow Mountain Cattle Co at home" width={1004} height={784} sizes="(max-width: 560px) calc((100vw - 52px) / 2), (max-width: 1250px) 45vw, 563px" /></div>
-          <div className="about-image"><Image src="/photos/AUSheep.jpeg" alt="Cow Mountain Cattle Co with a sheep" width={1024} height={768} sizes="(max-width: 560px) calc((100vw - 52px) / 2), (max-width: 1250px) 45vw, 563px" /></div>
+      </section>
+      <section className="about-family" aria-labelledby="family-heading">
+        <div className="about-copy">
+          <p className="eyebrow">The family behind Cow Mountain</p>
+          <h2 id="family-heading">Rooted in family. Raised with purpose.</h2>
+          <p>Nestled in the hills of the Arkansas Ozarks, Cow Mountain Cattle Co. is our family-owned breeding program in Mountain View, Arkansas. Our love of distinctive livestock is woven into everyday life on the farm, from early morning feedings to welcoming each new arrival.</p>
+          <p>Behind every animal is a family that genuinely loves what it does.</p>
+          <p className="family-signature">Lacey &amp; Aaron</p>
+        </div>
+        <div className="about-family-gallery">
+          <Image src="/photos/AboutUs.jpeg" alt="Family time with a Highland at Cow Mountain Cattle Co" width={1004} height={784} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 58vw, 720px" />
+          <Image src="/photos/AUSheep.jpeg" alt="Holding a sheep at Cow Mountain Cattle Co" width={1024} height={768} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 30vw, 360px" />
         </div>
       </section>
+      <div className="about-farm-life">
+        <section aria-labelledby="guardians-heading">
+          <p className="eyebrow">Behind the herd</p>
+          <h2 id="guardians-heading">The guardians of Cow Mountain.</h2>
+          <p>Not every member of Cow Mountain wears horns or a fleece. Charlie and Esther, our livestock guardian dogs, watch over the herd and flock. Loyal, attentive and always nearby, they are an important part of life on the farm.</p>
+        </section>
+        <section aria-labelledby="cottage-heading">
+          <p className="eyebrow">The Cow Mountain experience</p>
+          <h2 id="cottage-heading">Little details. Lasting memories.</h2>
+          <p>Inspired by our beloved bottle baby, Glinda, the Calf Cottage was built by our family with the same care and intention that define Cow Mountain. It’s a little corner of the farm created especially for our smallest residents, and a reflection of how much these animals mean to us.</p>
+        </section>
+      </div>
       <section className="values"><p className="eyebrow">The CMCC Difference</p><h2>Quality is never an accident.</h2><div className="value-grid"><article><span>01</span><h3>Intentional breeding</h3><p>Purposeful pairings selected for conformation, disposition, and enduring quality.</p></article><article><span>02</span><h3>Carefully selected genetics</h3><p>Every foundation animal contributes to a more balanced and thoughtful herd.</p></article><article><span>03</span><h3>Exceptional care</h3><p>Consistent handling and attentive daily care begin from the very first day.</p></article></div></section>
       <section className="home-cta"><p className="eyebrow light">Begin the conversation</p><h2>Find the right animal<br />for your place.</h2><Link className="button-light" href="sms:+18702143865">Text the farm</Link></section>
     </main>
