@@ -23,7 +23,11 @@ function loadApp({ env = {}, fetch = () => { throw new Error('Unexpected fetch')
       require: (id) => {
         if (id === 'react') return { ...requirePackage('react'), cache: (fn) => fn };
         if (id === '@/lib/published-animals' && catalogue) return { getWebsiteAnimals: async () => catalogue };
-        if (id.startsWith('@/')) return load(`${id.slice(2)}.ts`);
+        if (id.startsWith('@/public/photos/')) return { src: `/_next/static/media/${path.basename(id)}.contenthash`, width: 1000, height: 1000 };
+        if (id.startsWith('@/')) {
+          const base = id.slice(2);
+          return load(fs.existsSync(path.join(project, `${base}.ts`)) ? `${base}.ts` : `${base}.tsx`);
+        }
         return requirePackage(id);
       },
     }, { filename });
