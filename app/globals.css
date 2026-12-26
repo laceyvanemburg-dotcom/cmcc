@@ -155,3 +155,24 @@ button, input, textarea { font: inherit; }
 }
 
 .collection-card:has(.coming-soon) .coming-soon { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 5vw, 68px); font-style: italic; line-height: 1; letter-spacing: -.04em; }
+
+.lamb-collection-copy { max-width: 780px; }
+.lamb-collection-copy h2, .interest-copy h2 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 5vw, 58px); line-height: 1.08; font-weight: 400; }
+.lamb-collection-copy p, .interest-copy p { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-size: 19px; line-height: 1.7; color: #625d55; }
+.interest-section { background: var(--oatmeal); padding: 80px max(20px, 5%); }
+.interest-copy, .interest-form-wrap { max-width: 780px; margin: auto; }
+.interest-form-wrap { scroll-margin-top: 30px; padding-top: 48px; }
+.interest-form-wrap h3 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 400; }
+.interest-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.interest-form label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5; }
+.interest-form input, .interest-form select, .interest-form textarea { width: 100%; min-width: 0; border: 1px solid var(--taupe); border-radius: 0; background: var(--ivory); color: var(--charcoal); padding: 12px; font: inherit; }
+.interest-form textarea { resize: vertical; }
+.interest-form .form-full { grid-column: 1 / -1; }
+.interest-form p { margin: 0; font-size: 14px; line-height: 1.6; }
+.interest-form button { justify-self: start; border: 0; cursor: pointer; }
+.interest-form :focus-visible, .interest-copy a:focus-visible, .lamb-collection-copy a:focus-visible { outline: 2px solid var(--espresso); outline-offset: 4px; }
+@media (max-width: 560px) { .interest-form { grid-template-columns: 1fr; } }
+
+.form-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.interest-form button:disabled { opacity: .65; cursor: wait; }
+.form-error { color: #8a2920; }
