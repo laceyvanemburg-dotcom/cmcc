@@ -39,15 +39,18 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
       <div className="detail-content">
         <p className="eyebrow">{animal.kind === "Herd" ? "The Herd" : animal.kind === "Flock" ? "The Flock" : animal.kind}</p>
         <h1>{animal.name}</h1>
+        {animal.breed && <p className="detail-subtitle">{animal.generation && `${animal.generation} `}{animal.breed} | {animal.sex}</p>}
         <p className="detail-description">{animal.description}</p>
         {animal.availabilityNote && <p className="detail-status">{animal.availabilityNote}</p>}
         <dl className="detail-facts">
           <div><dt>Sex</dt><dd>{animal.sex}</dd></div>
           <div><dt>Born</dt><dd>{animal.birthDate}</dd></div>
-          <div><dt>Color</dt><dd>{animal.color}</dd></div>
+          {animal.color && <div><dt>Color</dt><dd>{animal.color}</dd></div>}
+          {animal.birthType && <div><dt>Birth type</dt><dd>{animal.birthType}</dd></div>}
+          {animal.registration && <div><dt>Registration</dt><dd>{animal.registration}</dd></div>}
           {animal.generation && <div><dt>Generation</dt><dd>{animal.generation}</dd></div>}
           {animal.kind === "Calf" && animal.anticipatedTransfer && <div><dt>Anticipated transfer</dt><dd>{animal.anticipatedTransfer}</dd></div>}
-          {animal.kind === "Calf" && animal.geneticTesting && <div><dt>Genetic testing</dt><dd>{animal.geneticTesting}</dd></div>}
+          {animal.geneticTesting && <div><dt>Genetic testing</dt><dd>{animal.geneticTesting}</dd></div>}
           {animal.price && <div><dt>Price</dt><dd>{animal.price}</dd></div>}
           {animal.highlandPercentage && <div><dt>Highland</dt><dd>{animal.highlandPercentage}</dd></div>}
           {animal.chondroStatus && <div><dt>Chondro status</dt><dd>{getChondroStatus(animal)}</dd></div>}

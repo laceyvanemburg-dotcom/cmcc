@@ -19,9 +19,8 @@ export default function AboutPage() {
           <p>Behind every animal is a family that genuinely loves what it does.</p>
           <p className="family-signature">Lacey &amp; Aaron</p>
         </div>
-        <div className="about-family-gallery">
-          <Image src="/photos/AboutUs.jpeg" alt="Family time with a Highland at Cow Mountain Cattle Co" width={1004} height={784} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 58vw, 720px" />
-          <Image src="/photos/AUSheep.jpeg" alt="Holding a sheep at Cow Mountain Cattle Co" width={1024} height={768} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 30vw, 360px" />
+        <div className="about-family-photo">
+          <Image src="/photos/AboutUs.jpeg" alt="The family behind Cow Mountain Cattle Co" width={842} height={880} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 845px) 90vw, 760px" />
         </div>
       </section>
       <div className="about-farm-life">

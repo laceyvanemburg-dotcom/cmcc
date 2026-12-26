@@ -12,7 +12,7 @@ export default function Home() {
     <main>
       <section className="hero">
         <div className="hero-image">
-          <Image src="/photos/Minnie Moo.jpg" alt="Minnie Moo at Cow Mountain Cattle Co" fill priority sizes="100vw" />
+          <Image src="/photos/Parker.jpeg" alt="Parker at Cow Mountain Cattle Co" fill priority sizes="100vw" />
         </div>
         <div className="hero-copy">
           <p className="eyebrow light">Mountain View, Arkansas</p>
