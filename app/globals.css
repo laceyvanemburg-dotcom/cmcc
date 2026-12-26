@@ -211,3 +211,9 @@ button, input, textarea { font: inherit; }
 .about-legacy p:last-child { margin-bottom: 0; }
 .about-legacy-brand { display: block; width: 100%; max-width: 320px; height: auto; justify-self: center; }
 @media (max-width: 700px) { .about-legacy { grid-template-columns: 1fr; padding: 0 20px 70px; gap: 32px; } }
+
+.lamb-collection-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: 60px; }
+.lamb-collection-photo { width: 100%; max-width: 540px; margin: 0; justify-self: center; }
+.lamb-collection-photo img { display: block; width: 100%; height: auto; }
+.lamb-collection-photo figcaption { margin-top: 14px; text-align: center; font-family: Georgia, 'Times New Roman', serif; color: #625d55; font-size: 18px; }
+@media (max-width: 900px) { .lamb-collection-intro { grid-template-columns: 1fr; gap: 40px; } }
