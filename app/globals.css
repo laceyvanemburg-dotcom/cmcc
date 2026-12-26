@@ -118,7 +118,7 @@ button, input, textarea { font: inherit; }
 .about-family-photo { max-width: 760px; margin: 0 auto; }
 .about-family-photo img { display: block; width: 100%; height: auto; }
 .about-farm-life { max-width: 1250px; margin: 0 auto; padding: 0 5% 90px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 60px; }
-.about-farm-life section > p:last-child { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.75; color: #625d55; }
+.about-farm-life section > p:not(.eyebrow) { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.75; color: #625d55; }
 @media (max-width: 700px) {
   .about-family { padding: 40px 20px 60px; }
   .about-farm-life { grid-template-columns: 1fr; }
@@ -197,3 +197,5 @@ button, input, textarea { font: inherit; }
 .status-sold { background: var(--espresso); color: var(--ivory); }
 .detail-image { position: relative; }
 .detail-sold-banner { position: absolute; top: 24px; left: 24px; z-index: 1; background: var(--espresso); color: var(--ivory); padding: 14px 24px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; }
+
+.about-cottage-photo { display: block; width: 100%; height: auto; margin-top: 28px; }

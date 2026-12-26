@@ -33,6 +33,7 @@ export default function AboutPage() {
           <p className="eyebrow">The Cow Mountain experience</p>
           <h2 id="cottage-heading">Little details. Lasting memories.</h2>
           <p>Inspired by our beloved bottle baby, Glinda, the Calf Cottage was built by our family with the same care and intention that define Cow Mountain. It’s a little corner of the farm created especially for our smallest residents, and a reflection of how much these animals mean to us.</p>
+          <Image className="about-cottage-photo" src="/photos/calf-cottage.png" alt="The Calf Cottage at Cow Mountain, with a calf peeking through the open door" width={1155} height={1362} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 43vw, 533px" />
         </section>
       </div>
       <section className="values"><p className="eyebrow">The CMCC Difference</p><h2>Quality is never an accident.</h2><div className="value-grid"><article><span>01</span><h3>Intentional breeding</h3><p>Purposeful pairings selected for conformation, disposition, and enduring quality.</p></article><article><span>02</span><h3>Carefully selected genetics</h3><p>Every foundation animal contributes to a more balanced and thoughtful herd.</p></article><article><span>03</span><h3>Exceptional care</h3><p>Consistent handling and attentive daily care begin from the very first day.</p></article></div></section>

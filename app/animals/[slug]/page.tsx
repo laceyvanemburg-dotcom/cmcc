@@ -44,7 +44,8 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
         {animal.availabilityNote && <p className="detail-status">{animal.availabilityNote}</p>}
         <dl className="detail-facts">
           <div><dt>Sex</dt><dd>{animal.sex}</dd></div>
-          <div><dt>Born</dt><dd>{animal.birthDate}</dd></div>
+          {animal.birthDate && <div><dt>Born</dt><dd>{animal.birthDate}</dd></div>}
+          {animal.tag && <div><dt>Tag</dt><dd>{animal.tag}</dd></div>}
           {animal.color && <div><dt>Color</dt><dd>{animal.color}</dd></div>}
           {animal.birthType && <div><dt>Birth type</dt><dd>{animal.birthType}</dd></div>}
           {animal.registration && <div><dt>Registration</dt><dd>{animal.registration}</dd></div>}

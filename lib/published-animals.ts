@@ -3,7 +3,7 @@ import { animals as localAnimals, type Animal } from "@/data/animals";
 
 const statuses = ["Available", "Reserved", "Retained", "Sold"];
 const kinds = ["Calf", "Lamb", "Herd", "Flock"];
-const optionalFields = ["sire", "dam", "chondroStatus", "highlandPercentage", "availabilityNote", "price", "anticipatedTransfer", "geneticTesting", "generation", "breed", "birthType", "registration"] as const;
+const optionalFields = ["sire", "dam", "chondroStatus", "highlandPercentage", "availabilityNote", "price", "anticipatedTransfer", "geneticTesting", "generation", "breed", "birthType", "registration", "tag"] as const;
 
 export function animalIntegration() {
   const endpoint = process.env.HERDMIND_ANIMALS_URL;
