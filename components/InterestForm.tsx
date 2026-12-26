@@ -45,9 +45,12 @@ export default function InterestForm({ livestock: initialLivestock, id }: { live
           <label>Anticipated purchase timeframe<select name="timeframe" defaultValue="" required><option value="" disabled>Select a timeframe</option>{purchaseTimeframes.map((timeframe) => <option key={timeframe}>{timeframe}</option>)}</select></label>
           <label className="form-full">Notes<textarea name="notes" rows={4} maxLength={3000} /></label>
           <div className="form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-          <p className="form-full" id={`${id}-disclaimer`}>Joining our interest list does not reserve an animal or require a deposit.</p>
           {error && <p className="form-full form-error" role="alert">{error} Your details have not been cleared; you can try again.</p>}
           <button className="button-primary form-full" type="submit" disabled={sending}>{sending ? "Saving…" : "Join the interest list"}</button>
+          <div className="form-full" id={`${id}-disclaimer`}>
+            <p>By joining our notification list, you agree to receive updates about upcoming calves, lambs and future availability. Joining the list does not reserve an animal or guarantee availability.</p>
+            <p>Interested in an animal currently available? We encourage you to <a href="tel:+18702143865">call</a> or <a href="sms:+18702143865">text</a> us directly if you’re ready to discuss purchasing. We would love to connect with you personally.</p>
+          </div>
         </form>
       )}
     </div>
