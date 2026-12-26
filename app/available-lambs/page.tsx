@@ -23,7 +23,6 @@ export default async function AvailableLambsPage() {
           <h2>The next generation of Cow Mountain.</h2>
           <p>Our Spring 2027 lamb collection is anticipated to include Valais and Valley-Doll sheep, thoughtfully bred with an emphasis on disposition, conformation and fleece quality.</p>
           <p>We invite prospective families to join our interest list for upcoming availability and flock announcements.</p>
-          <a className="button-primary" href="#lamb-interest-list">JOIN THE LAMB INTEREST LIST</a>
         </div>
         {lambs.length === 0 && (
           <figure className="lamb-collection-photo">

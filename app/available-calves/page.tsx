@@ -19,7 +19,6 @@ export default async function AvailableCalvesPage() {
       <div className="interest-copy">
         <h2 id="calf-interest-heading">Anticipating something extraordinary.</h2>
         <p>Looking for a particular color, genetic combination or future addition to your herd? Join our calf interest list to receive updates as new calves become available.</p>
-        <a className="button-primary" href="#calf-interest-list">JOIN THE CALF INTEREST LIST</a>
       </div>
       <InterestForm livestock="Cattle" id="calf-interest-list" />
     </section>
