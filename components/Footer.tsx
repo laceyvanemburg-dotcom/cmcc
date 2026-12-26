@@ -18,9 +18,9 @@ export default function Footer() {
         <div>
           <p className="footer-label">Contact</p>
           <p>Mountain View, Arkansas 72560</p>
-          <a href="sms:+18702143865">Text us: (870) 214-3865</a>
-          <a href="tel:+18702143865">Or call the farm</a>
-          <a href="mailto:cowmtncattleco@gmail.com">cowmtncattleco@gmail.com</a>
+          <a className="footer-contact-action" href="sms:+18702143865" aria-label="Text Cow Mountain Cattle Co">Text</a>
+          <a className="footer-contact-action" href="tel:+18702143865" aria-label="Call Cow Mountain Cattle Co">Call</a>
+          <a className="footer-contact-action" href="mailto:cowmtncattleco@gmail.com" aria-label="Email Cow Mountain Cattle Co">Email</a>
         </div>
         <div>
           <p className="footer-label">Follow</p>

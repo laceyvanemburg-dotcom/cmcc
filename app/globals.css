@@ -199,3 +199,7 @@ button, input, textarea { font: inherit; }
 .detail-sold-banner { position: absolute; top: 24px; left: 24px; z-index: 1; background: var(--espresso); color: var(--ivory); padding: 14px 24px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; }
 
 .about-cottage-photo { display: block; width: 100%; height: auto; margin-top: 28px; }
+
+.footer-main .footer-contact-action { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(246,243,236,.4); border-radius: 3px; }
+.footer-contact-action:hover { background: var(--ivory); color: var(--charcoal); }
+.footer-contact-action:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
