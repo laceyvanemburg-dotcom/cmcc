@@ -1,19 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Animal, AnimalStatus } from "@/data/animals";
 import AnimalCard from "./AnimalCard";
 
-export default function AnimalGrid({ animals, title, showFilters = true }: { animals: Animal[]; title: string; showFilters?: boolean }) {
+export default function AnimalGrid({ animals, title, showFilters = true, introduction }: { animals: Animal[]; title: string; showFilters?: boolean; introduction?: ReactNode }) {
   const [filter, setFilter] = useState<"All" | AnimalStatus>("All");
   const filtered = !showFilters || filter === "All" ? animals : animals.filter((animal) => animal.status === filter);
 
   return (
     <section className="animals-section">
-      <div className="collection-heading">
+      <div className={`collection-heading${introduction ? " collection-heading-with-intro" : ""}`}>
         <div>
-          <p className="eyebrow">CMCC Collection</p>
+          {!introduction && <p className="eyebrow">CMCC Collection</p>}
           <h1>{title}</h1>
+          {introduction && <div className="collection-description">{introduction}</div>}
         </div>
         {showFilters && (
           <div className="filters" aria-label="Filter animals">

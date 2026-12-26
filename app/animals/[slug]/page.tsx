@@ -42,6 +42,8 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           <div><dt>Born</dt><dd>{animal.birthDate}</dd></div>
           <div><dt>Color</dt><dd>{animal.color}</dd></div>
           {animal.kind === "Flock" && <div><dt>Generation</dt><dd>F1</dd></div>}
+          {animal.kind === "Calf" && animal.anticipatedTransfer && <div><dt>Anticipated transfer</dt><dd>{animal.anticipatedTransfer}</dd></div>}
+          {animal.kind === "Calf" && animal.geneticTesting && <div><dt>Genetic testing</dt><dd>{animal.geneticTesting}</dd></div>}
           {animal.price && <div><dt>Price</dt><dd>{animal.price}</dd></div>}
           {animal.highlandPercentage && <div><dt>Highland</dt><dd>{animal.highlandPercentage}</dd></div>}
           {animal.chondroStatus && <div><dt>Chondro status</dt><dd>{getChondroStatus(animal)}</dd></div>}
@@ -66,6 +68,7 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
         ) : !isBreedingLivestock ? (
           <p className="detail-status">This animal is currently {animal.status.toLowerCase()}.</p>
         ) : null}
+        {animal.kind === "Calf" && <Link className="detail-purchasing text-link" href="/purchasing">Explore Our Purchasing Process →</Link>}
         <Link className="detail-back" href={animal.kind === "Calf" ? "/available-calves" : animal.kind === "Lamb" ? "/available-lambs" : animal.kind === "Herd" ? "/herd" : "/flock"}>← Back to collection</Link>
       </div>
     </main>

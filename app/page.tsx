@@ -17,6 +17,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow light">Mountain View, Arkansas</p>
           <h1>Small in stature.<br /><em>Extraordinary by nature.</em></h1>
+          <p className="hero-description">Miniature Highland &amp; HighPark cattle. Valais &amp; Valley-Doll sheep. Thoughtfully raised in the Arkansas Ozarks.</p>
           <div className="hero-actions">
             <Link className="button-light" href="/available-calves">View available calves</Link>
             <Link className="text-link-light" href="/about">Discover CMCC <span>→</span></Link>
