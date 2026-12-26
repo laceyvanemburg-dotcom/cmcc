@@ -1,4 +1,4 @@
-export type AnimalStatus = "Available" | "Reserved" | "Retained";
+export type AnimalStatus = "Available" | "Reserved" | "Retained" | "Sold";
 export type AnimalKind = "Calf" | "Lamb" | "Herd" | "Flock";
 
 export type Animal = {
@@ -21,6 +21,7 @@ export type Animal = {
   geneticTesting?: string;
   image?: string;
   featured?: boolean;
+  generation?: string;
 };
 
 export const animals: Animal[] = [
@@ -53,10 +54,10 @@ export const animals: Animal[] = [
   { slug: "oreo", name: "Oreo", kind: "Herd", status: "Retained", sex: "Cow", birthDate: "10/29/2024", color: "Belted Galloway/Highland cross", description: "A distinctive Belted Galloway and Highland cross with a composed, striking presence.", sire: "RCM Silver Sterling", dam: "RCM Lady", image: "/photos/Oreo.jpeg" },
   { slug: "annie", name: "Annie", kind: "Herd", status: "Retained", sex: "Cow", birthDate: "3/12/2025", color: "Yellow", description: "A yellow RCM cow with a bright coat and attentive Highland character.", sire: "RCM Silver Sterling", dam: "RCM Collbran", image: "/photos/Annie.jpeg" },
 
-  { slug: "monica", name: "Monica", kind: "Flock", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Valais Blacknose", description: "A foundation ewe with distinctive marking, confident bearing, and the exceptional character of the CMCC flock.", sire: "Private Line", dam: "Private Line", image: "/photos/monica.png" },
-  { slug: "rachel", name: "Rachel", kind: "Flock", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Valais Blacknose", description: "A composed flock ewe selected for strong fleece, balanced conformation, and temperament.", sire: "Private Line", dam: "Private Line", image: "/photos/rachel.png" },
-  { slug: "phoebe", name: "Phoebe", kind: "Flock", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Valais Blacknose", description: "A recognizable foundation ewe with a gentle presence and distinctive Valais Blacknose character.", sire: "Private Line", dam: "Private Line", image: "/photos/phoebe.png" },
-  { slug: "janice", name: "Janice", kind: "Flock", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Black/White", description: "A well-structured flock ewe known for her calm nature and distinctive fleece.", sire: "Private Line", dam: "Private Line", image: "/photos/janice.png" }
+  { slug: "monica", name: "Monica", kind: "Flock", generation: "F1", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Valais Blacknose", description: "A foundation ewe with distinctive marking, confident bearing, and the exceptional character of the CMCC flock.", sire: "Private Line", dam: "Private Line", image: "/photos/monica.png" },
+  { slug: "rachel", name: "Rachel", kind: "Flock", generation: "F1", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Valais Blacknose", description: "A composed flock ewe selected for strong fleece, balanced conformation, and temperament.", sire: "Private Line", dam: "Private Line", image: "/photos/rachel.png" },
+  { slug: "phoebe", name: "Phoebe", kind: "Flock", generation: "F1", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Valais Blacknose", description: "A recognizable foundation ewe with a gentle presence and distinctive Valais Blacknose character.", sire: "Private Line", dam: "Private Line", image: "/photos/phoebe.png" },
+  { slug: "janice", name: "Janice", kind: "Flock", generation: "F1", status: "Retained", sex: "Ewe", birthDate: "Foundation flock", color: "Black/White", description: "A well-structured flock ewe known for her calm nature and distinctive fleece.", sire: "Private Line", dam: "Private Line", image: "/photos/janice.png" }
 ];
 
 export const availableCalves = animals.filter((animal) => animal.kind === "Calf").sort((a, b) => statusRank(a.status) - statusRank(b.status));
@@ -73,5 +74,5 @@ export function getChondroStatus(animal: Animal): string | undefined {
 }
 
 function statusRank(status: AnimalStatus) {
-  return status === "Available" ? 0 : status === "Reserved" ? 1 : 2;
+  return status === "Available" ? 0 : status === "Reserved" ? 1 : status === "Retained" ? 2 : 3;
 }

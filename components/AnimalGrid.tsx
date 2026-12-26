@@ -18,7 +18,7 @@ export default function AnimalGrid({ animals, title, showFilters = true, introdu
         </div>
         {showFilters && (
           <div className="filters" aria-label="Filter animals">
-            {["All", "Available", "Reserved", "Retained"].map((option) => (
+            {["All", "Available", "Reserved", "Retained", "Sold"].map((option) => (
               <button key={option} type="button" className={filter === option ? "active" : ""} onClick={() => setFilter(option as "All" | AnimalStatus)}>{option}</button>
             ))}
           </div>

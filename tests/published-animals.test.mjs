@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ts from 'typescript';
+
+const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const requirePackage = createRequire(import.meta.url);
+function loadApp({ env = {}, fetch = () => { throw new Error('Unexpected fetch'); }, catalogue } = {}) {
+  const loaded = {};
+  function load(relative) {
+    if (loaded[relative]) return loaded[relative];
+    const filename = path.join(project, relative);
+    const source = ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText;
+    const testModule = { exports: {} };
+    vm.runInNewContext(source, {
+      module: testModule, exports: testModule.exports, process: { env }, URL, AbortSignal, Response, console,
+      fetch,
+      require: (id) => {
+        if (id === 'react') return { ...requirePackage('react'), cache: (fn) => fn };
+        if (id === '@/lib/published-animals' && catalogue) return { getWebsiteAnimals: async () => catalogue };
+        if (id.startsWith('@/')) return load(`${id.slice(2)}.ts`);
+        return requirePackage(id);
+      },
+    }, { filename });
+    return loaded[relative] = testModule.exports;
+  }
+  return load;
+}
+const profile = { slug: 'glinda', name: 'Glinda', kind: 'Calf', status: 'Sold', sex: 'Heifer', birthDate: '10/27/2026', color: 'Red', description: 'The approved public description.', image: '/photos/Glinda.jpeg' };
+const config = { HERDMIND_ANIMALS_URL: 'https://herdmind.example/api/integrations/cmcc/animals', HERDMIND_WEBSITE_TOKEN: 'w'.repeat(40), NODE_ENV: 'production' };
+
+test('published Sold status replaces local availability while retaining other profiles', () => {
+  const lib = loadApp()('lib/published-animals.ts');
+  const result = lib.mergePublishedAnimals([{ ...profile, status: 'Available' }, { ...profile, slug: 'rebel', kind: 'Herd', status: 'Retained' }], [lib.parsePublishedAnimal(profile)]);
+  assert.equal(result.find((animal) => animal.slug === 'glinda').status, 'Sold');
+  assert.equal(result.length, 2);
+});
+test('public parsing never includes buyer details or private notes', () => {
+  const result = loadApp()('lib/published-animals.ts').parsePublishedAnimal({ ...profile, sold_to: 'PRIVATE BUYER', dna_notes: 'PRIVATE NOTES', purchase_price: 12345 });
+  assert.equal(result.sold_to, undefined);
+  assert.equal(result.dna_notes, undefined);
+  assert.equal(result.purchase_price, undefined);
+});
+test('invalid URLs and duplicate profile slugs fail closed', () => {
+  const lib = loadApp()('lib/published-animals.ts');
+  assert.throws(() => lib.parsePublishedAnimal({ ...profile, image: 'https://private.example/photo.jpg' }));
+  assert.throws(() => lib.parsePublishedAnimal({ ...profile, slug: '../secret' }));
+  assert.throws(() => lib.mergePublishedAnimals([], [profile, profile]));
+});
+test('published new animals are added without a code deployment', async () => {
+  let options;
+  const lib = loadApp({ env: config, fetch: async (_url, value) => { options = value; return Response.json({ schemaVersion: 1, animals: [{ ...profile, slug: 'new-lamb', kind: 'Lamb' }] }); } })('lib/published-animals.ts');
+  const animals = await lib.getWebsiteAnimals();
+  assert.equal(animals.find((animal) => animal.slug === 'new-lamb').kind, 'Lamb');
+  assert.equal(options.headers.Authorization, `Bearer ${config.HERDMIND_WEBSITE_TOKEN}`);
+  assert.equal(options.next.revalidate, 30);
+});
+test('configured feed failures never revert a sold animal to local Available data', async () => {
+  const lib = loadApp({ env: config, fetch: async () => Response.json({}, { status: 503 }) })('lib/published-animals.ts');
+  await assert.rejects(lib.getWebsiteAnimals());
+});
+test('a malformed feed is rejected instead of silently using partial data', async () => {
+  const lib = loadApp({ env: config, fetch: async () => Response.json({ schemaVersion: 1, animals: [{ ...profile, status: 'Invalid' }] }) })('lib/published-animals.ts');
+  await assert.rejects(lib.getWebsiteAnimals());
+});
+test('unconfigured website preserves all existing local animals', async () => {
+  const load = loadApp();
+  const animals = await load('lib/published-animals.ts').getWebsiteAnimals();
+  assert.equal(animals.length, load('data/animals.ts').animals.length);
+});
+test('sold profile renders its banner and pedigree with no purchase inquiry button', async () => {
+  const load = loadApp({ catalogue: [{ ...profile, sire: 'Rebel', dam: 'Louis' }] });
+  const page = await load('app/animals/[slug]/page.tsx').default({ params: Promise.resolve({ slug: 'glinda' }) });
+  const html = renderToStaticMarkup(page);
+  assert.match(html, /detail-sold-banner[^>]*>Sold/);
+  assert.match(html, /Rebel/);
+  assert.match(html, /Louis/);
+  assert.doesNotMatch(html, /Text about Glinda/);
+});
+test('newly published profile renders even when absent from static params', async () => {
+  const load = loadApp({ catalogue: [{ ...profile, slug: 'new-calf', name: 'New Calf', status: 'Available' }] });
+  const page = await load('app/animals/[slug]/page.tsx').default({ params: Promise.resolve({ slug: 'new-calf' }) });
+  assert.match(renderToStaticMarkup(page), /New Calf/);
+});

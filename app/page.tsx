@@ -50,7 +50,7 @@ export default function Home() {
         </div>
         <div className="collection-cards">
           <Link href="/available-calves" className="collection-card">
-            <div className="collection-image"><Image src="/photos/Billie.png" alt="Billie, available Highland heifer calf" fill sizes="(max-width: 768px) 100vw, 50vw" /></div>
+            <div className="collection-image"><Image src="/photos/Billie.png" alt="Billie, Highland heifer calf" fill sizes="(max-width: 768px) 100vw, 50vw" /></div>
             <div style={footerStyle}><p>Current collection</p><h3>Available Calves</h3><span>View collection →</span></div>
           </Link>
           <Link href="/available-lambs" className="collection-card">

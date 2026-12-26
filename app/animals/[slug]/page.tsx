@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { animals, findAnimal, getChondroStatus } from "@/data/animals";
+import { getWebsiteAnimals } from "@/lib/published-animals";
+import { animals, type Animal, getChondroStatus } from "@/data/animals";
 
 export function generateStaticParams() {
   return animals.map((animal) => ({ slug: animal.slug }));
@@ -10,26 +11,29 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const animal = findAnimal(slug);
+  const catalogue = await getWebsiteAnimals();
+  const animal = catalogue.find((entry) => entry.slug === slug);
   return { title: animal ? `${animal.name} | Cow Mountain Cattle Co` : "Animal | Cow Mountain Cattle Co" };
 }
 
-function renderParent(name?: string) {
+function renderParent(catalogue: Animal[], name?: string) {
   if (!name) return "—";
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const parent = findAnimal(slug);
+  const parent = catalogue.find((entry) => entry.slug === slug || entry.name.toLowerCase() === name.toLowerCase());
   return parent ? <Link href={`/animals/${parent.slug}`}><strong>{name}</strong></Link> : <strong>{name}</strong>;
 }
 
 export default async function AnimalDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const animal = findAnimal(slug);
+  const catalogue = await getWebsiteAnimals();
+  const animal = catalogue.find((entry) => entry.slug === slug);
   if (!animal) notFound();
   const isBreedingLivestock = animal.kind === "Herd" || animal.kind === "Flock";
 
   return (
     <main className="animal-detail">
       <div className="detail-image">
+        {animal.status === "Sold" && <span className="detail-sold-banner">Sold</span>}
         <Image src={animal.image || "/animal-placeholder.svg"} alt={`${animal.name} — ${animal.color} ${animal.sex}`} width={800} height={1000} sizes="(max-width: 768px) 100vw, 50vw" priority />
       </div>
       <div className="detail-content">
@@ -41,7 +45,7 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           <div><dt>Sex</dt><dd>{animal.sex}</dd></div>
           <div><dt>Born</dt><dd>{animal.birthDate}</dd></div>
           <div><dt>Color</dt><dd>{animal.color}</dd></div>
-          {animal.kind === "Flock" && <div><dt>Generation</dt><dd>F1</dd></div>}
+          {animal.generation && <div><dt>Generation</dt><dd>{animal.generation}</dd></div>}
           {animal.kind === "Calf" && animal.anticipatedTransfer && <div><dt>Anticipated transfer</dt><dd>{animal.anticipatedTransfer}</dd></div>}
           {animal.kind === "Calf" && animal.geneticTesting && <div><dt>Genetic testing</dt><dd>{animal.geneticTesting}</dd></div>}
           {animal.price && <div><dt>Price</dt><dd>{animal.price}</dd></div>}
@@ -50,14 +54,14 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
         </dl>
         <div className="parentage">
           <p className="eyebrow">Pedigree</p>
-          <div><span>Sire</span>{renderParent(animal.sire)}</div>
-          <div><span>Dam</span>{renderParent(animal.dam)}</div>
+          <div><span>Sire</span>{renderParent(catalogue, animal.sire)}</div>
+          <div><span>Dam</span>{renderParent(catalogue, animal.dam)}</div>
           {animal.offspring && animal.offspring.length > 0 && (
             <div>
               <span>Offspring</span>
               {animal.offspring.map((name) => {
                 const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-                const calf = findAnimal(slug);
+                const calf = catalogue.find((entry) => entry.slug === slug || entry.name.toLowerCase() === name.toLowerCase());
                 return calf ? <Link key={name} href={`/animals/${calf.slug}`}><strong>{name}</strong></Link> : <strong key={name}>{name}</strong>;
               })}
             </div>
@@ -65,7 +69,7 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
         </div>
         {animal.status === "Available" ? (
           <a className="button-primary" href={`sms:+18702143865?body=${encodeURIComponent(`Hi! I’m interested in ${animal.name} at Cow Mountain Cattle Co. Is this animal still available?`)}`}>Text about {animal.name}</a>
-        ) : !isBreedingLivestock ? (
+        ) : animal.status === "Sold" || !isBreedingLivestock ? (
           <p className="detail-status">This animal is currently {animal.status.toLowerCase()}.</p>
         ) : null}
         {animal.kind === "Calf" && <Link className="detail-purchasing text-link" href="/purchasing">Explore Our Purchasing Process →</Link>}

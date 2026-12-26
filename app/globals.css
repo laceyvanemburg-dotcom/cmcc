@@ -193,3 +193,7 @@ button, input, textarea { font: inherit; }
 .form-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .interest-form button:disabled { opacity: .65; cursor: wait; }
 .form-error { color: #8a2920; }
+
+.status-sold { background: var(--espresso); color: var(--ivory); }
+.detail-image { position: relative; }
+.detail-sold-banner { position: absolute; top: 24px; left: 24px; z-index: 1; background: var(--espresso); color: var(--ivory); padding: 14px 24px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; }

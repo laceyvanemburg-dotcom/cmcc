@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import InterestForm from "@/components/InterestForm";
 import AnimalGrid from "@/components/AnimalGrid";
-import { availableCalves } from "@/data/animals";
+import { getWebsiteAnimals } from "@/lib/published-animals";
 
 export const metadata: Metadata = { title: "Available Calves | Cow Mountain Cattle Co" };
 
-export default function AvailableCalvesPage() {
+export default async function AvailableCalvesPage() {
+  const availableCalves = (await getWebsiteAnimals()).filter((animal) => animal.kind === "Calf");
   return <main><AnimalGrid animals={availableCalves} title="Available Calves" introduction={
     <>
       <h2>The CMCC Collection</h2>

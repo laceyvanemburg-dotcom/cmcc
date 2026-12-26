@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import AnimalGrid from "@/components/AnimalGrid";
+import { getWebsiteAnimals } from "@/lib/published-animals";
 import InterestForm from "@/components/InterestForm";
 
 export const metadata: Metadata = { title: "Available Lambs | Cow Mountain Cattle Co" };
 
-export default function AvailableLambsPage() {
+export default async function AvailableLambsPage() {
+  const lambs = (await getWebsiteAnimals()).filter((animal) => animal.kind === "Lamb");
   return (
     <main>
       <section className="animals-section">
@@ -22,6 +25,7 @@ export default function AvailableLambsPage() {
           <a className="button-primary" href="#lamb-interest-list">JOIN THE LAMB INTEREST LIST</a>
         </div>
       </section>
+      {lambs.length > 0 && <AnimalGrid animals={lambs} title="Meet the lambs" />}
       <section className="interest-section" aria-label="Lamb interest list">
         <InterestForm livestock="Sheep" id="lamb-interest-list" />
       </section>

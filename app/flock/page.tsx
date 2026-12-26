@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import AnimalGrid from "@/components/AnimalGrid";
-import { flock } from "@/data/animals";
+import { getWebsiteAnimals } from "@/lib/published-animals";
 
 export const metadata: Metadata = {
   title: "Valais & Valley-Doll Sheep | Cow Mountain Cattle Co",
   description: "Valais sheep and Valley-Doll sheep thoughtfully raised in the Ozarks, including our growing United States breed-up program.",
 };
 
-export default function FlockPage() {
+export default async function FlockPage() {
+  const flock = (await getWebsiteAnimals()).filter((animal) => animal.kind === "Flock");
   return (
     <main>
       <section className="page-hero">
