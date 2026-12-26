@@ -52,7 +52,6 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           {animal.generation && <div><dt>Generation</dt><dd>{animal.generation}</dd></div>}
           {animal.kind === "Calf" && animal.anticipatedTransfer && <div><dt>Anticipated transfer</dt><dd>{animal.anticipatedTransfer}</dd></div>}
           {animal.geneticTesting && <div><dt>Genetic testing</dt><dd>{animal.geneticTesting}</dd></div>}
-          {animal.price && <div><dt>Price</dt><dd>{animal.price}</dd></div>}
           {animal.highlandPercentage && <div><dt>Highland</dt><dd>{animal.highlandPercentage}</dd></div>}
           {animal.chondroStatus && <div><dt>Chondro status</dt><dd>{getChondroStatus(animal)}</dd></div>}
         </dl>
@@ -72,7 +71,10 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           )}
         </div>
         {animal.status === "Available" ? (
-          <a className="button-primary" href={`sms:+18702143865?body=${encodeURIComponent(`Hi! I’m interested in ${animal.name} at Cow Mountain Cattle Co. Is this animal still available?`)}`}>Text about {animal.name}</a>
+          <div className="detail-inquiry">
+            <p>Interested in welcoming {animal.name} to your farm? We would love to hear from you.</p>
+            <a className="button-primary" href={`sms:+18702143865?body=${encodeURIComponent(`Hi! I’d like to inquire about ${animal.name} at Cow Mountain Cattle Co.`)}`}>Inquire About {animal.name}</a>
+          </div>
         ) : animal.status === "Sold" || !isBreedingLivestock ? (
           <p className="detail-status">This animal is currently {animal.status.toLowerCase()}.</p>
         ) : null}

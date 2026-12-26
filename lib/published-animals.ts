@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { connection } from "next/server";
 import { animals as localAnimals, type Animal } from "@/data/animals";
 
 const statuses = ["Available", "Reserved", "Retained", "Sold"];
@@ -55,11 +56,12 @@ export function mergePublishedAnimals(local: Animal[], published: Animal[]) {
 export const getWebsiteAnimals = cache(async (): Promise<Animal[]> => {
   const integration = animalIntegration();
   if (!integration) return localAnimals;
-  // Failed revalidation retains the last successful Next.js cache entry.
-  // Never fall back to old local availability once a live feed is configured.
+  // Published profiles must be current on navigation, including photo changes.
+  // Keep only React's per-request memoization; do not reuse older page/feed caches.
+  await connection();
   const response = await fetch(integration.endpoint, {
     headers: { Authorization: `Bearer ${integration.token}` },
-    next: { revalidate: 30 }, signal: AbortSignal.timeout(15000), redirect: "error",
+    cache: "no-store", signal: AbortSignal.timeout(15000), redirect: "error",
   });
   if (!response.ok) throw new Error("Published animal feed is temporarily unavailable");
   const data = await response.json();

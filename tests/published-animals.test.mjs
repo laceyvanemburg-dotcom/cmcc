@@ -21,6 +21,7 @@ function loadApp({ env = {}, fetch = () => { throw new Error('Unexpected fetch')
       module: testModule, exports: testModule.exports, process: { env }, URL, AbortSignal, Response, console,
       fetch,
       require: (id) => {
+        if (id === 'next/server') return { connection: async () => {} };
         if (id === 'react') return { ...requirePackage('react'), cache: (fn) => fn };
         if (id === '@/lib/published-animals' && catalogue) return { getWebsiteAnimals: async () => catalogue };
         if (id.startsWith('@/public/photos/')) return { src: `/_next/static/media/${path.basename(id)}.contenthash`, width: 1000, height: 1000 };
@@ -62,7 +63,8 @@ test('published new animals are added without a code deployment', async () => {
   const animals = await lib.getWebsiteAnimals();
   assert.equal(animals.find((animal) => animal.slug === 'new-lamb').kind, 'Lamb');
   assert.equal(options.headers.Authorization, `Bearer ${config.HERDMIND_WEBSITE_TOKEN}`);
-  assert.equal(options.next.revalidate, 30);
+  assert.equal(options.cache, "no-store");
+  assert.equal(options.next, undefined);
 });
 test('configured feed failures never revert a sold animal to local Available data', async () => {
   const lib = loadApp({ env: config, fetch: async () => Response.json({}, { status: 503 }) })('lib/published-animals.ts');
@@ -84,10 +86,15 @@ test('sold profile renders its banner and pedigree with no purchase inquiry butt
   assert.match(html, /detail-sold-banner[^>]*>Sold/);
   assert.match(html, /Rebel/);
   assert.match(html, /Louis/);
-  assert.doesNotMatch(html, /Text about Glinda/);
+  assert.doesNotMatch(html, /Inquire About Glinda/);
+  assert.doesNotMatch(html, /Interested in welcoming/);
 });
 test('newly published profile renders even when absent from static params', async () => {
-  const load = loadApp({ catalogue: [{ ...profile, slug: 'new-calf', name: 'New Calf', status: 'Available' }] });
+  const load = loadApp({ catalogue: [{ ...profile, slug: 'new-calf', name: 'New Calf', status: 'Available', price: 'Inquire for individual pricing' }] });
   const page = await load('app/animals/[slug]/page.tsx').default({ params: Promise.resolve({ slug: 'new-calf' }) });
-  assert.match(renderToStaticMarkup(page), /New Calf/);
+  const html = renderToStaticMarkup(page);
+  assert.match(html, /Interested in welcoming New Calf to your farm/);
+  assert.match(html, /Inquire About New Calf/);
+  assert.doesNotMatch(html, /<dt>Price<\/dt>/);
+  assert.doesNotMatch(html, /Inquire for individual pricing/);
 });

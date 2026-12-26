@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "@/components/SiteImage";
 import AnimalGrid from "@/components/AnimalGrid";
 import { getWebsiteAnimals } from "@/lib/published-animals";
+import PricingInquiries from "@/components/PricingInquiries";
 import InterestForm from "@/components/InterestForm";
 
 export const metadata: Metadata = { title: "Available Lambs | Cow Mountain Cattle Co" };
@@ -21,8 +22,6 @@ export default async function AvailableLambsPage() {
         <div className="lamb-collection-copy">
           <h2>The next generation of Cow Mountain.</h2>
           <p>Our Spring 2027 lamb collection is anticipated to include Valais and Valley-Doll sheep, thoughtfully bred with an emphasis on disposition, conformation and fleece quality.</p>
-          <p>Wethers beginning at $1,000.<br />Ewes beginning at $2,000.</p>
-          <p>Individual pricing reflects breed percentage, genetics, markings and breeding quality. Breeding rams are priced individually.</p>
           <p>We invite prospective families to join our interest list for upcoming availability and flock announcements.</p>
           <a className="button-primary" href="#lamb-interest-list">JOIN THE LAMB INTEREST LIST</a>
         </div>
@@ -35,6 +34,7 @@ export default async function AvailableLambsPage() {
         </div>
       </section>
       {lambs.length > 0 && <AnimalGrid animals={lambs} title="Meet the lambs" />}
+      <PricingInquiries>Our lambs are individually priced, with wethers beginning at $1,000 and ewes beginning at $2,000. Breeding rams are priced individually. Please inquire for specific pricing and availability.</PricingInquiries>
       <section className="interest-section" aria-label="Lamb interest list">
         <InterestForm livestock="Sheep" id="lamb-interest-list" />
       </section>

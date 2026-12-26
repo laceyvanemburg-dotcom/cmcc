@@ -38,7 +38,7 @@ No new database is needed: drafts, published snapshots, and approved photos use 
 4. Choose whether to publish the current animal photo. Otherwise, keep the existing website photo. New photos must be JPEG, PNG or WebP and no larger than 5 MB.
 5. **Save draft only** keeps changes private. **Review before publishing** saves the draft and shows exactly the public text and selected current-animal photo for that version. Existing website photo paths remain identified by their paths in the review.
 6. On first publication replacing an existing profile, explicitly confirm the link. Select **Publish this version to website** to publish it.
-7. Refresh the website after about 30 seconds. Next.js revalidates the saved public feed; the first request after expiration can still show the previous cached page while revalidation completes. Refresh again if necessary.
+7. Open or reload the website profile after publishing. With the live connection configured, animal pages fetch the latest publication for each request. Animal-card links do not preload an older detail page. A tab already open still needs to be reloaded to show a newly published version.
 
 All fields on this editor are intended to be public. Internal animal notes, genetic notes, lab case identifiers, financial records, buyer names and contact details are never automatically copied into the public profile. Only type visitor-facing copy into the public description fields.
 
@@ -54,7 +54,7 @@ All fields on this editor are intended to be public. Internal animal notes, gene
 
 ## Failure behavior
 
-A missing connection leaves the original website collection in place. A partially configured connection or a failed live feed never silently restores old Available data over published Sold data. Next.js can retain its last successfully cached public page on failed revalidation; without a usable cached page, the visitor sees a retry/contact message.
+A missing connection leaves the original website collection in place. With a live connection configured, animal pages require HerdMind to be reachable on each request. A partially configured connection or failed live feed shows a retry/contact message instead of silently restoring old availability or a cached public profile. Photo assets remain cacheable because each published photo has its own content hash.
 
 Photos are captured when a draft is saved. Subsequent private photo edits do not change the published image. Photo URLs contain a content hash so new publications can use new images without changing old cached photo content.
 
