@@ -73,3 +73,30 @@ test('production integration requires HTTPS and a sufficiently long token', () =
   assert.equal(app({ ...config, HERDMIND_INTEREST_URL: 'http://herdmind.example' }).integration.interestIntegration(), null);
   assert.equal(app({ ...config, HERDMIND_INTEREST_TOKEN: 'short' }).integration.interestIntegration(), null);
 });
+
+test('both species and optional preferences arrive as readable HerdMind notes', async () => {
+  let saved;
+  const { route } = app(config, async (_url, options) => {
+    saved = JSON.parse(options.body);
+    return Response.json({ ok: true, id: input.id });
+  });
+  const response = await route.POST(request({ ...input, livestock: 'Both', preferredSex: 'No preference', timeframe: 'Just exploring', cattleTypes: ['Heifers', 'Steers'], cattleChondro: ['Chondro negative'], sheepTypes: ['Ewes'], contactTiming: ['Contact me as matching animals become available'] }));
+  assert.equal(response.status, 200);
+  assert.equal(saved.livestock, 'Both');
+  assert.match(saved.notes, /Cattle types: Heifers, Steers/);
+  assert.match(saved.notes, /Chondro preference: Chondro negative/);
+  assert.match(saved.notes, /Sheep types: Ewes/);
+  assert.match(saved.notes, /When to contact: Contact me as matching animals become available/);
+  assert.match(saved.notes, /Fleece quality/);
+});
+test('rejects invalid or incompatible detailed choices', async () => {
+  for (const details of [{ cattleTypes: ['Heifers'] }, { sheepTypes: ['Unknown'] }, { sheepTypes: 'Ewes' }]) {
+    assert.equal((await app(config).route.POST(request({ ...input, ...details }))).status, 400);
+  }
+});
+test('phone contact requires a number and contact timing has one choice', async () => {
+  assert.equal((await app(config).route.POST(request({ ...input, contactMethod: ['Text'] }))).status, 400);
+  assert.equal((await app(config).route.POST(request({ ...input, contactTiming: ['Contact me now', 'Contact me as matching animals become available'] }))).status, 400);
+  const { validation } = app(config);
+  assert.ok(validation.validateInterest({ ...input, livestock: 'Both', preferredSex: 'No preference', timeframe: 'Just exploring', notes: '' }));
+});
