@@ -100,3 +100,24 @@ test('phone contact requires a number and contact timing has one choice', async 
   const { validation } = app(config);
   assert.ok(validation.validateInterest({ ...input, livestock: 'Both', preferredSex: 'No preference', timeframe: 'Just exploring', notes: '' }));
 });
+
+test('accepts phone-only and email-only contacts, but never no contact', async () => {
+  const { validation } = app(config);
+  assert.ok(validation.validateInterest({ ...input, email: '', phone: '(870) 555-0123' }));
+  assert.ok(validation.validateInterest({ ...input, phone: '' }));
+  assert.equal(validation.validateInterest({ ...input, email: '', phone: '' }), null);
+  assert.equal(validation.validateInterest({ ...input, email: '', phone: '   ' }), null);
+  assert.equal(validation.validateInterest({ ...input, email: '', phone: 'not a phone' }), null);
+  assert.equal(validation.validateInterest({ ...input, email: 'invalid', phone: '(870) 555-0123' }), null);
+  assert.equal(validation.validateInterest({ ...input, email: '', phone: '(870) 555-0123', contactMethod: ['Email'] }), null);
+});
+test('phone-only submission is forwarded and confirmed', async () => {
+  let saved;
+  const { route } = app(config, async (_url, options) => {
+    saved = JSON.parse(options.body);
+    return Response.json({ ok: true, id: input.id });
+  });
+  assert.equal((await route.POST(request({ ...input, email: '', phone: '(870) 555-0123', contactMethod: ['Text'] }))).status, 200);
+  assert.equal(saved.email, '');
+  assert.equal(saved.phone, '(870) 555-0123');
+});

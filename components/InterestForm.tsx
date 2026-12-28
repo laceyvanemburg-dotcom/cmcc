@@ -36,6 +36,16 @@ export default function InterestForm({ livestock: initialLivestock, id }: { live
     const data = new FormData(form);
     const payload: Record<string, unknown> = { ...Object.fromEntries(data), preferredSex: "No preference" };
     for (const field of Object.keys(preferenceChoices)) payload[field] = data.getAll(field);
+    if (!String(data.get("phone") || "").trim() && !String(data.get("email") || "").trim()) {
+      setError("Please provide a phone number or an email address so we can reach you.");
+      form.querySelector<HTMLInputElement>('input[name="phone"]')?.focus();
+      return;
+    }
+    if (data.getAll("contactMethod").includes("Email") && !String(data.get("email") || "").trim()) {
+      setError("Please add an email address, or choose calls or texts instead.");
+      form.querySelector<HTMLInputElement>('input[name="email"]')?.focus();
+      return;
+    }
     if ((data.getAll("contactMethod").includes("Text") || data.getAll("contactMethod").includes("Phone call")) && !String(data.get("phone") || "").trim()) {
       setError("Please add a phone number for calls or texts, or choose email.");
       form.querySelector<HTMLInputElement>('input[name="phone"]')?.focus();
@@ -65,11 +75,11 @@ export default function InterestForm({ livestock: initialLivestock, id }: { live
       <button type="button" className="interest-close" onClick={() => dialog.current?.close()} aria-label="Close interest form">Close ×</button>
       <h2 id={`${id}-heading`}>Tell us what you’re looking for</h2>
       {complete ? <p role="status">Thank you! Your preferences have been saved. We look forward to connecting with you.</p> : <>
-        <p className="interest-dialog-intro">Choose cattle, sheep, or both. Only your name, email and livestock choice are required. Share as much or as little detail as you like.</p>
+        <p className="interest-dialog-intro">Choose cattle, sheep, or both. Please share your name and a phone number or email address. Phone is preferred, and all animal preferences are optional. Share as much or as little detail as you like.</p>
         <form className="interest-form" onSubmit={submit} aria-labelledby={`${id}-heading`} aria-describedby={`${id}-consent`}>
           <label>Name (required)<input name="name" autoComplete="name" required maxLength={120} /></label>
-          <label>Email (required)<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-          <label>Phone (optional)<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
+          <label>Phone (preferred)<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
+          <label>Email (optional)<input name="email" type="email" autoComplete="email" maxLength={254} /></label>
           <label>I’m interested in<select name="livestock" value={livestock} onChange={(event) => setLivestock(event.target.value as Livestock)}><option>Cattle</option><option>Sheep</option><option value="Both">Both cattle and sheep</option></select></label>
           {livestock !== "Sheep" && <section className="form-full interest-preferences" aria-label="Cattle preferences"><h3>Cattle preferences</h3>{["cattleTypes", "cattleBreeds", "cattleChondro", "cattleColors", "cattleHorns"].map(choices)}</section>}
           {livestock !== "Cattle" && <section className="form-full interest-preferences" aria-label="Sheep preferences"><h3>Sheep preferences</h3>{["sheepTypes", "sheepBreeds"].map(choices)}</section>}

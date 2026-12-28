@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   } catch { return Response.json({ error: "Please check your form and try again." }, { status: 400 }); }
   if (payload && typeof payload === "object" && "website" in payload && payload.website) return Response.json({ ok: true });
   const input = validateInterest(payload);
-  if (!input) return Response.json({ error: "Please check your name, email and selections." }, { status: 400 });
+  if (!input) return Response.json({ error: "Please check your name, phone or email, and selections." }, { status: 400 });
   try {
     const result = await fetch(integration.endpoint, {
       method: "POST",

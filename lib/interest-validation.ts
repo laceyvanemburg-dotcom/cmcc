@@ -7,7 +7,7 @@ export const preferenceChoices: Record<string, string[]> = {
   sheepTypes: ["Ewes", "Wethers", "Rams"],
   sheepBreeds: ["Valais Blacknose", "Valley-Doll"],
   contactTiming: ["Contact me now", "Contact me as matching animals become available"],
-  contactMethod: ["Email", "Text", "Phone call"],
+  contactMethod: ["Text", "Phone call", "Email"],
 };
 export const preferenceLabels: Record<string, string> = {
   cattleTypes: "Cattle types", cattleBreeds: "Cattle breeds", cattleChondro: "Chondro preference",
@@ -39,7 +39,9 @@ export function validateInterest(value: unknown): InterestInput | null {
   }
   const input = Object.fromEntries(Object.keys(limits).map((field) => [field, (data[field] as string).trim()])) as InterestInput;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.id)) return null;
-  if (!input.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return null;
+  if (!input.name || (!input.email && !input.phone)) return null;
+  if (input.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return null;
+  if (input.phone && (!/^[+0-9().\s-]+$/.test(input.phone) || input.phone.replace(/\D/g, "").length < 7 || input.phone.replace(/\D/g, "").length > 15)) return null;
   if (!livestockTypes.includes(input.livestock) || !preferredSexes.includes(input.preferredSex) || !purchaseTimeframes.includes(input.timeframe)) return null;
   const allowed = input.livestock === "Both" ? [...preferredSexes] : input.livestock === "Cattle" ? ["Heifer", "Bull", "Steer", "No preference"] : ["Ewe", "Ram", "Wether", "No preference"];
   if (!allowed.includes(input.preferredSex)) return null;
@@ -52,6 +54,7 @@ export function validateInterest(value: unknown): InterestInput | null {
     if (input.livestock === "Cattle" && field.startsWith("sheep") && selected.length) return null;
     if (field === "contactTiming" && selected.length > 1) return null;
     if (field === "contactMethod" && (selected.includes("Text") || selected.includes("Phone call")) && !input.phone) return null;
+    if (field === "contactMethod" && selected.includes("Email") && !input.email) return null;
     if (selected.length) summary.push(`${preferenceLabels[field]}: ${[...new Set(selected)].join(", ")}`);
   }
   if (summary.length) input.notes = [summary.join("\n"), input.notes].filter(Boolean).join("\n\n");

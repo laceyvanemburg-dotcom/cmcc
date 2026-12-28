@@ -78,6 +78,6 @@ npx tsc --noEmit --incremental false
 
 ## Expanded interest popup
 
-The collection pages open a native modal dialog. Name, email and livestock choice are required; all traits and timing are optional. Visitors can choose Cattle, Sheep, or Both. Multiple cattle/sheep preferences are validated on the website server and included as labeled lines in the inquiry notes, which remain visible in the HerdMind inbox and carry into buyer-contact notes. These details are not automatic matching filters. Selecting calls or texts requires a phone number.
+The collection pages open a native modal dialog. Name, livestock choice and at least one contact method (phone or email) are required; all traits and timing are optional. Visitors can choose Cattle, Sheep, or Both. Multiple cattle/sheep preferences are validated on the website server and included as labeled lines in the inquiry notes, which remain visible in the HerdMind inbox and carry into buyer-contact notes. These details are not automatic matching filters. Phone is presented first and preferred. Selecting calls or texts requires a phone number; selecting email requires an email address. Deploy the backend contact-validation update first so phone-only inquiries are accepted.
 
 Deploy HerdMind's Both-species support before deploying the website popup. Existing inquiries remain supported. Cattle and Sheep inbox filters each include Both inquiries, and converting a Both inquiry creates a buyer contact with species set to any rather than cattle only.
