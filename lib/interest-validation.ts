@@ -1,8 +1,8 @@
 export const preferenceChoices: Record<string, string[]> = {
-  cattleTypes: ["Heifers", "Cows", "Bulls", "Steers"],
-  cattleBreeds: ["Miniature Highland", "HighPark"],
+  cattleTypes: ["Heifers", "Bulls", "Steers"],
+  cattleBreeds: ["Highland", "HighPark", "Belted Galloway"],
   cattleChondro: ["Chondro positive", "Chondro negative", "Open to either"],
-  cattleColors: ["Red", "Yellow / blonde", "White / cream", "Black", "Dun", "Silver", "Brindle", "HighPark markings", "Open to any color"],
+  cattleColors: ["Red", "Yellow", "White", "Black", "Dun", "Silver", "HighPark markings", "Open to any color"],
   cattleHorns: ["Horned", "Polled", "Open to either"],
   sheepTypes: ["Ewes", "Wethers", "Rams"],
   sheepBreeds: ["Valais Blacknose", "Valley-Doll"],

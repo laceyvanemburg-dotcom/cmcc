@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { preferenceChoices, preferenceLabels, purchaseTimeframes, type InterestInput } from "@/lib/interest-validation";
 
 type Livestock = InterestInput["livestock"];
-export default function InterestForm({ livestock: initialLivestock, id }: { livestock: Livestock; id: string }) {
-  const [livestock, setLivestock] = useState<Livestock>(initialLivestock);
+export default function InterestForm({ id }: { id: string }) {
+  const [livestock, setLivestock] = useState<Livestock | "">("");
   const [sending, setSending] = useState(false);
   const [complete, setComplete] = useState(false);
   const [error, setError] = useState("");
@@ -75,18 +75,26 @@ export default function InterestForm({ livestock: initialLivestock, id }: { live
       <button type="button" className="interest-close" onClick={() => dialog.current?.close()} aria-label="Close interest form">Close ×</button>
       <h2 id={`${id}-heading`}>Tell us what you’re looking for</h2>
       {complete ? <p role="status">Thank you! Your preferences have been saved. We look forward to connecting with you.</p> : <>
-        <p className="interest-dialog-intro">Choose cattle, sheep, or both. Please share your name and a phone number or email address. Phone is preferred, and all animal preferences are optional. Share as much or as little detail as you like.</p>
+        <p className="interest-dialog-intro">Choose cows, sheep, or both. Please share your name and a phone number or email address. Phone is preferred, and all animal preferences are optional. Share as much or as little detail as you like.</p>
         <form className="interest-form" onSubmit={submit} aria-labelledby={`${id}-heading`} aria-describedby={`${id}-consent`}>
           <label>Name (required)<input name="name" autoComplete="name" required maxLength={120} /></label>
           <label>Phone (preferred)<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
           <label>Email (optional)<input name="email" type="email" autoComplete="email" maxLength={254} /></label>
-          <label>I’m interested in<select name="livestock" value={livestock} onChange={(event) => setLivestock(event.target.value as Livestock)}><option>Cattle</option><option>Sheep</option><option value="Both">Both cattle and sheep</option></select></label>
-          {livestock !== "Sheep" && <section className="form-full interest-preferences" aria-label="Cattle preferences"><h3>Cattle preferences</h3>{["cattleTypes", "cattleBreeds", "cattleChondro", "cattleColors", "cattleHorns"].map(choices)}</section>}
-          {livestock !== "Cattle" && <section className="form-full interest-preferences" aria-label="Sheep preferences"><h3>Sheep preferences</h3>{["sheepTypes", "sheepBreeds"].map(choices)}</section>}
+          <fieldset className="interest-options form-full"><legend>I’m interested in (choose one)</legend>
+            <div>{([ ["Cattle", "Cows"], ["Sheep", "Sheep"], ["Both", "Both"] ] as const).map(([value, label]) => <label key={value}><input type="radio" name="livestock" value={value} checked={livestock === value} onChange={() => setLivestock(value)} required />{label}</label>)}</div>
+          </fieldset>
+          {(livestock === "Cattle" || livestock === "Both") && <section className="form-full interest-preferences" aria-label="Cattle preferences"><h3>Cattle preferences</h3>{["cattleTypes", "cattleBreeds", "cattleChondro", "cattleColors", "cattleHorns"].map(choices)}</section>}
+          {(livestock === "Sheep" || livestock === "Both") && <section className="form-full interest-preferences" aria-label="Sheep preferences"><h3>Sheep preferences</h3>{["sheepTypes", "sheepBreeds"].map(choices)}</section>}
           <label className="form-full">Anticipated purchase timing (optional)<select name="timeframe" defaultValue="Just exploring"><option value="Just exploring">Not sure yet / just exploring</option>{purchaseTimeframes.filter((value) => value !== "Just exploring").map((value) => <option key={value}>{value}</option>)}</select></label>
           <div className="form-full">{choices("contactTiming")}{choices("contactMethod")}</div>
           <label className="form-full">Anything else? (optional)<textarea name="notes" rows={3} maxLength={1800} placeholder="Specific animals, number of animals, breeding or companion goals, location, or other preferences…" /></label>
           <div className="form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+          {livestock && <aside className="form-full interest-pricing" aria-label="Starting prices">
+            <h3>Pricing at a glance</h3>
+            {(livestock === "Cattle" || livestock === "Both") && <p>Highland and HighPark calves begin at $7,000.</p>}
+            {(livestock === "Sheep" || livestock === "Both") && <p>Wethers begin at $1,000. Ewes begin at $2,000. Breeding rams are priced individually.</p>}
+            <p>Each animal is individually priced. Please inquire for specific pricing and availability.</p>
+          </aside>}
           <p className="form-full" id={`${id}-consent`}>By joining, you agree to receive updates about upcoming calves, lambs and future availability. Joining does not reserve an animal or guarantee availability.</p>
           {error && <p className="form-full form-error" role="alert">{error} Your details have not been cleared; you can try again.</p>}
           <button className="button-primary form-full" type="submit" disabled={sending}>{sending ? "Saving…" : "Save my preferences"}</button>

@@ -20,7 +20,7 @@ export default async function AvailableCalvesPage() {
         <h2 id="calf-interest-heading">Anticipating something extraordinary.</h2>
         <p>Looking for a particular color, genetic combination or future addition to your herd? Join our calf interest list to receive updates as new calves become available.</p>
       </div>
-      <InterestForm livestock="Cattle" id="calf-interest-list" />
+      <InterestForm id="calf-interest-list" />
     </section>
   </main>;
 }

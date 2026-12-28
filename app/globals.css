@@ -245,3 +245,7 @@ button, input, textarea { font: inherit; }
 .interest-form .interest-options label { flex-direction: row; align-items: center; cursor: pointer; }
 .interest-form .interest-options input { width: 18px; height: 18px; padding: 0; accent-color: var(--espresso); }
 @media (max-width: 560px) { .interest-dialog { padding: 20px; } }
+
+.interest-pricing { border-top: 1px solid var(--taupe); padding-top: 20px; }
+.interest-pricing h3 { margin: 0 0 12px; font: 400 22px Georgia, 'Times New Roman', serif; }
+.interest-form .interest-pricing p + p { margin-top: 8px; }

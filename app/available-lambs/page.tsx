@@ -35,7 +35,7 @@ export default async function AvailableLambsPage() {
       {lambs.length > 0 && <AnimalGrid animals={lambs} title="Meet the lambs" />}
       <PricingInquiries>Our lambs are individually priced, with wethers beginning at $1,000 and ewes beginning at $2,000. Breeding rams are priced individually. Please inquire for specific pricing and availability.</PricingInquiries>
       <section className="interest-section" aria-label="Lamb interest list">
-        <InterestForm livestock="Sheep" id="lamb-interest-list" />
+        <InterestForm id="lamb-interest-list" />
       </section>
     </main>
   );
