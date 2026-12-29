@@ -62,6 +62,7 @@ export function mergePublishedAnimals(local: Animal[], published: Animal[]) {
     .map((animal) => animal.slug === "aspen" && !/blue eyes/i.test(animal.description)
       ? { ...animal, description: `${animal.description.trim()} She has stunning blue eyes.` }
       : animal)
+    .map((animal) => animal.slug === "showgirl" ? { ...animal, sire: "Outside sire" } : animal)
     .sort((a, b) => rank[a.status] - rank[b.status]);
 }
 
