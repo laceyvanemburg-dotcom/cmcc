@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
-import livestockGuardians from "@/public/photos/livestock-guardians.jpeg";
+import livestockGuardian from "@/public/photos/livestock-guardians.jpeg";
 import runningVRBrand from "@/public/photos/running-vr-brand.png";
 
 export const metadata: Metadata = { title: "About Us" };
@@ -37,9 +37,9 @@ export default function AboutPage() {
       <div className="about-farm-life">
         <section aria-labelledby="guardians-heading">
           <p className="eyebrow">Behind the herd</p>
-          <h2 id="guardians-heading">The guardians of Cow Mountain.</h2>
-          <p>Not every member of Cow Mountain wears horns or a fleece. Charlie and Esther, our livestock guardian dogs, watch over the herd and flock. Loyal, attentive and always nearby, they are an important part of life on the farm.</p>
-          <Image className="about-farm-photo" src={livestockGuardians} alt="Charlie and Esther, the livestock guardian dogs at Cow Mountain" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 43vw, 533px" />
+          <h2 id="guardians-heading">The guardian of Cow Mountain.</h2>
+          <p>Not every member of Cow Mountain wears horns or a fleece. Charlie, our livestock guardian dog, watches over the herd and flock. Loyal, attentive and always nearby, he is an important part of life on the farm.</p>
+          <Image className="about-farm-photo" src={livestockGuardian} alt="Charlie, the livestock guardian dog at Cow Mountain, sitting in the snow" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 43vw, 533px" />
         </section>
         <section aria-labelledby="cottage-heading">
           <p className="eyebrow">The Cow Mountain experience</p>
