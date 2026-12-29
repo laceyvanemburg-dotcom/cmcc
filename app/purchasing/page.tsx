@@ -27,7 +27,7 @@ export default function PurchasingPage() {
         <h2>Before you inquire</h2>
         <div>
           <p><strong>Availability</strong><br />Available, reserved and retained animals are identified within our collection. Anticipated transfer dates reflect individual development and readiness.</p>
-          <p><strong>Pricing</strong><br />Miniature Highland and HighPark calves begin at $7,000. Sheep wethers begin at $1,000 and ewes at $2,000. Individual animals are priced according to genetics and other distinguishing characteristics.</p>
+          <p><strong>Pricing</strong><br />Miniature Highland and HighPark calves begin at $6,000. Sheep wethers begin at $1,000 and ewes at $2,000. Individual animals are priced according to genetics and other distinguishing characteristics.</p>
           <p><strong>Deposits</strong><br />A 50% deposit and signed agreement are required to reserve an animal. Specific terms are outlined in the individual purchase agreement.</p>
           <p><strong>Transport</strong><br />Pickup and transportation arrangements are discussed individually, with the animal’s welfare and a safe journey home as our priorities.</p>
         </div>

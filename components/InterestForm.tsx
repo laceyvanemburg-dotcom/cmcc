@@ -105,7 +105,7 @@ export function InterestListProvider({ children }: { children: ReactNode }) {
           <div className="form-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           {livestock && <aside className="form-full interest-pricing" aria-label="Starting prices">
             <h3>Pricing at a glance</h3>
-            {(livestock === "Cattle" || livestock === "Both") && <p>Highland and HighPark calves begin at $7,000.</p>}
+            {(livestock === "Cattle" || livestock === "Both") && <p>Highland and HighPark calves begin at $6,000.</p>}
             {(livestock === "Sheep" || livestock === "Both") && <p>Wethers begin at $1,000. Ewes begin at $2,000. Breeding rams are priced individually.</p>}
             <p>Each animal is individually priced. Please inquire for specific pricing and availability.</p>
           </aside>}

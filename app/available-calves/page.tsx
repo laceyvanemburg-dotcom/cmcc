@@ -14,7 +14,7 @@ export default async function AvailableCalvesPage() {
       <p>Explore our current collection to discover the animals, pedigrees and personalities that make each calf extraordinary.</p>
     </>
   } />
-    <PricingInquiries>Our miniature Highland and HighPark calves are individually priced, beginning at $7,000. Pricing reflects each calf’s unique characteristics, genetics and lineage. We welcome inquiries about individual calves.</PricingInquiries>
+    <PricingInquiries>Our miniature Highland and HighPark calves are individually priced, beginning at $6,000. Pricing reflects each calf’s unique characteristics, genetics and lineage. We welcome inquiries about individual calves.</PricingInquiries>
     <section className="interest-section" aria-labelledby="calf-interest-heading">
       <div className="interest-copy">
         <h2 id="calf-interest-heading">Anticipating something extraordinary.</h2>
