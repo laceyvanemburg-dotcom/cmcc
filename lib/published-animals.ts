@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { connection } from "next/server";
-import { animals as localAnimals, type Animal } from "@/data/animals";
+import { animals as localAnimals, getChondroStatus, type Animal } from "@/data/animals";
 
 // Keep withdrawn website profiles hidden even if an older HerdMind publication remains.
 const withdrawnSlugs = new Set(["blanche"]);
@@ -63,6 +63,9 @@ export function mergePublishedAnimals(local: Animal[], published: Animal[]) {
       ? { ...animal, description: `${animal.description.trim()} She has stunning blue eyes.` }
       : animal)
     .map((animal) => animal.slug === "showgirl" ? { ...animal, sire: "Outside sire" } : animal)
+    .map((animal) => localAnimals.some((entry) => entry.slug === animal.slug && entry.kind === "Herd")
+      ? { ...animal, chondroStatus: getChondroStatus(animal) }
+      : animal)
     .sort((a, b) => rank[a.status] - rank[b.status]);
 }
 

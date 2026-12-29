@@ -138,3 +138,24 @@ test('offspring already entered manually are not listed twice', async () => {
   const html = renderToStaticMarkup(page);
   assert.equal((html.match(/href="\/animals\/billie"/g) || []).length, 1);
 });
+
+test('current breeding cattle have confirmed results while the five calves retain individual results', async () => {
+  const load = loadApp();
+  const local = load('data/animals.ts').animals;
+  const lib = load('lib/published-animals.ts');
+  const result = lib.mergePublishedAnimals(local, local.map((animal) => ({ ...animal, chondroStatus: 'Pending confirmation' })));
+  for (const animal of local.filter((entry) => entry.kind === 'Herd')) {
+    const expected = animal.sex === 'Bull' ? 'Chondro positive — confirmed' : 'Chondro negative — confirmed';
+    assert.equal(animal.chondroStatus, expected);
+    assert.equal(result.find((entry) => entry.slug === animal.slug).chondroStatus, expected);
+  }
+  const unchanged = lib.mergePublishedAnimals(local, []);
+  for (const slug of ['stetson', 'billie', 'glinda', 'fendi', 'hermione']) {
+    const calf = local.find((animal) => animal.slug === slug);
+    assert.equal(unchanged.find((animal) => animal.slug === slug).chondroStatus, calf.chondroStatus);
+    assert.equal(unchanged.find((animal) => animal.slug === slug).geneticTesting, calf.geneticTesting);
+    assert.equal(result.find((animal) => animal.slug === slug).chondroStatus, 'Pending confirmation');
+  }
+  const future = { ...profile, slug: 'future-bull', kind: 'Herd', sex: 'Bull', chondroStatus: 'Untested' };
+  assert.equal(lib.mergePublishedAnimals([], [future])[0].chondroStatus, 'Untested');
+});
