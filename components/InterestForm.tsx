@@ -89,7 +89,7 @@ export function InterestListProvider({ children }: { children: ReactNode }) {
       <button type="button" className="interest-close" onClick={() => dialog.current?.close()} aria-label="Close interest form">Close ×</button>
       <h2 id={`${id}-heading`}>Tell us what you’re looking for</h2>
       {complete ? <p role="status">Thank you! Your preferences have been saved. We look forward to connecting with you.</p> : <>
-        <p className="interest-dialog-intro">Choose cows, sheep, or both. Please share your name and a phone number or email address. Phone is preferred, and all animal preferences are optional. Share as much or as little detail as you like.</p>
+        <p className="interest-dialog-intro">Please provide a phone number or email so we can reach you.</p>
         <form className="interest-form" onSubmit={submit} aria-labelledby={`${id}-heading`} aria-describedby={`${id}-consent`}>
           <label>Name (required)<input name="name" autoComplete="name" required maxLength={120} /></label>
           <label>Phone (preferred)<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
