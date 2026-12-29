@@ -2,6 +2,9 @@ import { cache } from "react";
 import { connection } from "next/server";
 import { animals as localAnimals, type Animal } from "@/data/animals";
 
+// Keep withdrawn website profiles hidden even if an older HerdMind publication remains.
+const withdrawnSlugs = new Set(["blanche"]);
+
 const statuses = ["Available", "Reserved", "Retained", "Sold"];
 const kinds = ["Calf", "Lamb", "Herd", "Flock"];
 const optionalFields = ["sire", "dam", "chondroStatus", "highlandPercentage", "availabilityNote", "price", "anticipatedTransfer", "geneticTesting", "generation", "breed", "birthType", "registration", "tag"] as const;
@@ -50,7 +53,9 @@ export function mergePublishedAnimals(local: Animal[], published: Animal[]) {
     merged.set(animal.slug, animal);
   }
   const rank = { Available: 0, Reserved: 1, Retained: 2, Sold: 3 };
-  return [...merged.values()].sort((a, b) => rank[a.status] - rank[b.status]);
+  return [...merged.values()]
+    .filter((animal) => !withdrawnSlugs.has(animal.slug))
+    .sort((a, b) => rank[a.status] - rank[b.status]);
 }
 
 export const getWebsiteAnimals = cache(async (): Promise<Animal[]> => {

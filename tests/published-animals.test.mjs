@@ -98,3 +98,13 @@ test('newly published profile renders even when absent from static params', asyn
   assert.doesNotMatch(html, /<dt>Price<\/dt>/);
   assert.doesNotMatch(html, /Inquire for individual pricing/);
 });
+
+test('Blanche stays removed from local and published catalogues while Rose remains', async () => {
+  const local = await loadApp()('lib/published-animals.ts').getWebsiteAnimals();
+  assert.equal(local.some((animal) => animal.slug === 'blanche'), false);
+  assert.equal(local.some((animal) => animal.slug === 'rose'), true);
+  const lib = loadApp({ env: config, fetch: async () => Response.json({ schemaVersion: 1, animals: [{ ...profile, slug: 'blanche', name: 'Blanche' }] }) })('lib/published-animals.ts');
+  const published = await lib.getWebsiteAnimals();
+  assert.equal(published.some((animal) => animal.slug === 'blanche'), false);
+  assert.equal(published.some((animal) => animal.slug === 'rose'), true);
+});
