@@ -28,8 +28,8 @@ export default function AboutPage() {
       <section className="about-legacy" aria-labelledby="legacy-heading">
         <div>
           <h2 id="legacy-heading">A Legacy Carried Forward</h2>
-          <p>Lacey’s maternal grandparents, Van and Sharon Rosa, raised Santa Gertrudis cattle on Cow Mountain and at their home, with a focus on exceptional genetics and thoughtful breeding.</p>
-          <p>Our Running VR brand honors Van Rosa. Today, we raise Highland and HighPark cattle and sheep in the Arkansas Ozarks, guided by the same care for our animals and the land.</p>
+          <p>Lacey’s maternal grandparents, Van and Sharon Rosa, raised Santa Gertrudis cattle on Cow Mountain, with a focus on exceptional genetics and thoughtful breeding. The Running VR brand began with them and bears Van Rosa’s initials.</p>
+          <p>Today, our family carries that brand forward, raising Highland and HighPark cattle and sheep in the Arkansas Ozarks with the same care for our animals and the land.</p>
         </div>
         <Image className="about-legacy-brand" src={runningVRBrand} alt="The Running VR brand, named for Van Rosa" sizes="(max-width: 700px) 70vw, 320px" />
       </section>
