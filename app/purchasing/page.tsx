@@ -1,3 +1,4 @@
+import InterestForm from "@/components/InterestForm";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -31,6 +32,13 @@ export default function PurchasingPage() {
           <p><strong>Transport</strong><br />Pickup and transportation arrangements are discussed individually, with the animal’s welfare and a safe journey home as our priorities.</p>
         </div>
         <Link className="button-primary" href="sms:+18702143865">BEGIN THE CONVERSATION</Link>
+      </section>
+      <section className="interest-section" aria-labelledby="purchasing-interest-heading">
+        <div className="interest-copy">
+          <h2 id="purchasing-interest-heading">Planning a future addition?</h2>
+          <p>Tell us what you’re looking for, and we’ll keep you in mind as animals become available.</p>
+        </div>
+        <InterestForm id="purchasing-interest-list" />
       </section>
     </main>
   );

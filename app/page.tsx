@@ -1,3 +1,4 @@
+import InterestForm from "@/components/InterestForm";
 import Image from "@/components/SiteImage";
 import Link from "next/link";
 
@@ -66,6 +67,13 @@ export default function Home() {
         <p className="eyebrow light">Exceptional cattle. Intentional breeding.</p>
         <h2>Rooted in the Ozarks.<br />Raised with purpose.</h2>
         <Link className="button-light" href="sms:+18702143865">Text the farm</Link>
+      </section>
+      <section className="interest-section" aria-labelledby="home-interest-heading">
+        <div className="interest-copy">
+          <h2 id="home-interest-heading">Planning a future addition?</h2>
+          <p>Tell us what you’re looking for, and we’ll keep you in mind as animals become available.</p>
+        </div>
+        <InterestForm id="home-interest-list" />
       </section>
     </main>
   );

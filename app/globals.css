@@ -249,3 +249,7 @@ button, input, textarea { font: inherit; }
 .interest-pricing { border-top: 1px solid var(--taupe); padding-top: 20px; }
 .interest-pricing h3 { margin: 0 0 12px; font: 400 22px Georgia, 'Times New Roman', serif; }
 .interest-form .interest-pricing p + p { margin-top: 8px; }
+
+.footer-interest-link { padding: 0; margin: 0 0 10px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; text-underline-offset: 4px; }
+.footer-interest-link:hover { text-decoration: underline; }
+.footer-interest-link:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InterestListTrigger } from "@/components/InterestForm";
 
 export default function Footer() {
   return (
@@ -16,6 +17,7 @@ export default function Footer() {
           <Link href="/flock">Meet the Flock</Link>
           <Link href="/about">About Us</Link>
           <Link href="/purchasing">Purchasing</Link>
+          <InterestListTrigger className="footer-interest-link">Interest List</InterestListTrigger>
           <Link href="/faq">FAQ</Link>
         </div>
         <div className="footer-contact">

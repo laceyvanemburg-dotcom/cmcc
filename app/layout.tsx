@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import { InterestListProvider } from "@/components/InterestForm";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
@@ -12,9 +13,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <InterestListProvider>
         <Header />
         {children}
         <Footer />
+        </InterestListProvider>
       </body>
     </html>
   );

@@ -1,10 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { preferenceChoices, preferenceLabels, purchaseTimeframes, type InterestInput } from "@/lib/interest-validation";
 
 type Livestock = InterestInput["livestock"];
+const InterestListContext = createContext<(() => void) | null>(null);
+
+export function InterestListTrigger({ children = "Get added to the list", className = "button-primary interest-open" }: { children?: ReactNode; className?: string }) {
+  const open = useContext(InterestListContext);
+  return <button className={className} type="button" onClick={() => open?.()} aria-haspopup="dialog">{children}</button>;
+}
+
 export default function InterestForm({ id }: { id: string }) {
+  return <div className="interest-form-wrap" id={id}>
+    <InterestListTrigger />
+    <div className="interest-list-guidance">
+      <p>By joining our notification list, you agree to receive updates about upcoming calves, lambs and future availability. Joining the list does not reserve an animal or guarantee availability.</p>
+      <p>Interested in an animal currently available? We encourage you to <a href="tel:+18702143865">call</a> or <a href="sms:+18702143865">text</a> us directly if you’re ready to discuss purchasing. We would love to connect with you personally.</p>
+    </div>
+  </div>;
+}
+
+export function InterestListProvider({ children }: { children: ReactNode }) {
+  const id = "interest-list";
   const [livestock, setLivestock] = useState<Livestock | "">("");
   const [sending, setSending] = useState(false);
   const [complete, setComplete] = useState(false);
@@ -65,12 +83,8 @@ export default function InterestForm({ id }: { id: string }) {
       setError(failure instanceof Error ? failure.message : "We couldn’t save your details. Please try again.");
     } finally { setSending(false); }
   }
-  return <div className="interest-form-wrap" id={id}>
-    <button className="button-primary interest-open" type="button" onClick={open} aria-haspopup="dialog">Get added to the list</button>
-    <div className="interest-list-guidance">
-      <p>By joining our notification list, you agree to receive updates about upcoming calves, lambs and future availability. Joining the list does not reserve an animal or guarantee availability.</p>
-      <p>Interested in an animal currently available? We encourage you to <a href="tel:+18702143865">call</a> or <a href="sms:+18702143865">text</a> us directly if you’re ready to discuss purchasing. We would love to connect with you personally.</p>
-    </div>
+  return <InterestListContext.Provider value={open}>
+    {children}
     <dialog ref={dialog} className="interest-dialog" aria-labelledby={`${id}-heading`} onClick={(event) => { if (event.target === event.currentTarget && !sending) dialog.current?.close(); }}>
       <button type="button" className="interest-close" onClick={() => dialog.current?.close()} aria-label="Close interest form">Close ×</button>
       <h2 id={`${id}-heading`}>Tell us what you’re looking for</h2>
@@ -101,5 +115,5 @@ export default function InterestForm({ id }: { id: string }) {
         </form>
       </>}
     </dialog>
-  </div>;
+  </InterestListContext.Provider>;
 }
