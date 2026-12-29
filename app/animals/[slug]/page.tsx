@@ -28,6 +28,7 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
   const catalogue = await getWebsiteAnimals();
   const animal = catalogue.find((entry) => entry.slug === slug);
   if (!animal) notFound();
+  const chondroStatus = getChondroStatus(animal);
   const isBreedingLivestock = animal.kind === "Herd" || animal.kind === "Flock";
   const matchesParent = (name?: string) => !!name && (
     name.trim().toLowerCase() === animal.name.trim().toLowerCase() ||
@@ -61,9 +62,9 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           {animal.kind === "Calf" && animal.anticipatedTransfer && <div><dt>Anticipated transfer</dt><dd>{animal.anticipatedTransfer}</dd></div>}
           {animal.geneticTesting && <div><dt>Genetic testing</dt><dd>{animal.geneticTesting}</dd></div>}
           {animal.highlandPercentage && <div><dt>Highland</dt><dd>{animal.highlandPercentage}</dd></div>}
-          {animal.chondroStatus && <div><dt>Chondro status</dt><dd>{getChondroStatus(animal)}</dd></div>}
+          {chondroStatus && <div><dt>Chondro status</dt><dd>{chondroStatus}</dd></div>}
         </dl>
-        <div className="parentage">
+        {animal.kind !== "Flock" && <div className="parentage">
           <p className="eyebrow">Pedigree</p>
           <div><span>Sire</span>{renderParent(catalogue, animal.sire)}</div>
           <div><span>Dam</span>{renderParent(catalogue, animal.dam)}</div>
@@ -78,6 +79,7 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
             </div>
           )}
         </div>
+        }
         {animal.status === "Available" ? (
           <div className="detail-inquiry">
             <p>Interested in welcoming {animal.name} to your farm? We would love to hear from you.</p>

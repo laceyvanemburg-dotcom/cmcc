@@ -159,3 +159,20 @@ test('current breeding cattle have confirmed results while the five calves retai
   const future = { ...profile, slug: 'future-bull', kind: 'Herd', sex: 'Bull', chondroStatus: 'Untested' };
   assert.equal(lib.mergePublishedAnimals([], [future])[0].chondroStatus, 'Untested');
 });
+
+test('flock pedigree is temporarily hidden even when parent details exist', async () => {
+  const animal = { ...profile, slug: 'dorthy', name: 'Dorthy', kind: 'Flock', status: 'Retained', sire: 'Saved sire', dam: 'Saved dam' };
+  const page = await loadApp({ catalogue: [animal] })('app/animals/[slug]/page.tsx').default({ params: Promise.resolve({ slug: 'dorthy' }) });
+  const html = renderToStaticMarkup(page);
+  assert.doesNotMatch(html, /Pedigree|Saved sire|Saved dam/);
+  assert.match(html, /Dorthy/);
+});
+
+test('known herd result renders even when the incoming profile omits chondro status', async () => {
+  const animal = { ...profile, slug: 'rebel', name: 'Rebel', kind: 'Herd', sex: 'Bull', status: 'Retained' };
+  const page = await loadApp({ catalogue: [animal] })('app/animals/[slug]/page.tsx').default({ params: Promise.resolve({ slug: 'rebel' }) });
+  const html = renderToStaticMarkup(page);
+  assert.match(html, /Chondro status/);
+  assert.match(html, /Chondro positive — confirmed/);
+  assert.match(html, /Pedigree/);
+});
