@@ -39,6 +39,15 @@ function loadApp({ env = {}, fetch = () => { throw new Error('Unexpected fetch')
 const profile = { slug: 'glinda', name: 'Glinda', kind: 'Calf', status: 'Sold', sex: 'Heifer', birthDate: '10/27/2026', color: 'Red', description: 'The approved public description.', image: '/photos/Glinda.jpeg' };
 const config = { HERDMIND_ANIMALS_URL: 'https://herdmind.example/api/integrations/cmcc/animals', HERDMIND_WEBSITE_TOKEN: 'w'.repeat(40), NODE_ENV: 'production' };
 
+test('older Hermione publication cannot restore retained wording or overwrite other updates', async () => {
+  const description = 'A 75% Highland retained heifer calf with a distinctive yellow panda face.';
+  const lib = loadApp({ env: config, fetch: async () => Response.json({ schemaVersion: 1, animals: [{ ...profile, slug: 'hermione', name: 'Hermione', status: 'Available', description, image: '/photos/new-hermione.jpeg' }] }) })('lib/published-animals.ts');
+  const animal = (await lib.getWebsiteAnimals()).find((entry) => entry.slug === 'hermione');
+  assert.equal(animal.description, 'A 75% Highland heifer calf with a distinctive yellow panda face.');
+  assert.equal(animal.image, '/photos/new-hermione.jpeg');
+  assert.equal(animal.status, 'Available');
+});
+
 test('published Sold status replaces local availability while retaining other profiles', () => {
   const lib = loadApp()('lib/published-animals.ts');
   const result = lib.mergePublishedAnimals([{ ...profile, status: 'Available' }, { ...profile, slug: 'rebel', kind: 'Herd', status: 'Retained' }], [lib.parsePublishedAnimal(profile)]);

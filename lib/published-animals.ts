@@ -55,6 +55,10 @@ export function mergePublishedAnimals(local: Animal[], published: Animal[]) {
   const rank = { Available: 0, Reserved: 1, Retained: 2, Sold: 3 };
   return [...merged.values()]
     .filter((animal) => !withdrawnSlugs.has(animal.slug))
+    // Older published copy still describes Hermione as retained.
+    .map((animal) => animal.slug === "hermione"
+      ? { ...animal, description: animal.description.replace(/\bretained\s+/gi, "") }
+      : animal)
     .sort((a, b) => rank[a.status] - rank[b.status]);
 }
 
