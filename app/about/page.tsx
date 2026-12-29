@@ -38,7 +38,7 @@ export default function AboutPage() {
         <section aria-labelledby="guardians-heading">
           <p className="eyebrow">Behind the herd</p>
           <h2 id="guardians-heading">The guardian of Cow Mountain.</h2>
-          <p>Not every member of Cow Mountain wears horns or a fleece. Charlie, our livestock guardian dog, watches over the herd and flock. Loyal, attentive and always nearby, he is an important part of life on the farm.</p>
+          <p>Not every member of Cow Mountain wears horns or a fleece. Charlie, our livestock guardian dog, watches over the herd and flock. Loyal, attentive and always nearby, she is an important part of life on the farm.</p>
           <Image className="about-farm-photo" src={livestockGuardian} alt="Charlie, the livestock guardian dog at Cow Mountain, sitting in the snow" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1250px) 43vw, 533px" />
         </section>
         <section aria-labelledby="cottage-heading">
