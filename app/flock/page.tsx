@@ -8,7 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default async function FlockPage() {
-  const flock = (await getWebsiteAnimals()).filter((animal) => animal.kind === "Flock");
+  const flock = (await getWebsiteAnimals())
+    .filter((animal) => animal.kind === "Flock")
+    .sort((a, b) => Number(b.sex.toLowerCase() === "ram") - Number(a.sex.toLowerCase() === "ram"));
   return (
     <main>
       <section className="page-hero">
