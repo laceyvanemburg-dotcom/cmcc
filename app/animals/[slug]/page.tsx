@@ -29,6 +29,14 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
   const animal = catalogue.find((entry) => entry.slug === slug);
   if (!animal) notFound();
   const isBreedingLivestock = animal.kind === "Herd" || animal.kind === "Flock";
+  const matchesParent = (name?: string) => !!name && (
+    name.trim().toLowerCase() === animal.name.trim().toLowerCase() ||
+    name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === animal.slug
+  );
+  const offspring = [...new Map([
+    ...(animal.offspring || []),
+    ...catalogue.filter((entry) => entry.slug !== animal.slug && (matchesParent(entry.sire) || matchesParent(entry.dam))).map((entry) => entry.name),
+  ].map((name) => [name.trim().toLowerCase(), name])).values()];
 
   return (
     <main className="animal-detail">
@@ -59,10 +67,10 @@ export default async function AnimalDetailPage({ params }: { params: Promise<{ s
           <p className="eyebrow">Pedigree</p>
           <div><span>Sire</span>{renderParent(catalogue, animal.sire)}</div>
           <div><span>Dam</span>{renderParent(catalogue, animal.dam)}</div>
-          {animal.offspring && animal.offspring.length > 0 && (
+          {offspring.length > 0 && (
             <div>
               <span>Offspring</span>
-              {animal.offspring.map((name) => {
+              {offspring.map((name) => {
                 const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
                 const calf = catalogue.find((entry) => entry.slug === slug || entry.name.toLowerCase() === name.toLowerCase());
                 return calf ? <Link key={name} href={`/animals/${calf.slug}`}><strong>{name}</strong></Link> : <strong key={name}>{name}</strong>;

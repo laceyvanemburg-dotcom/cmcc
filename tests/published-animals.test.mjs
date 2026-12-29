@@ -117,3 +117,24 @@ test('Blanche stays removed from local and published catalogues while Rose remai
   assert.equal(published.some((animal) => animal.slug === 'blanche'), false);
   assert.equal(published.some((animal) => animal.slug === 'rose'), true);
 });
+
+test('Toni lists Fendi from published parentage without a separate offspring entry', async () => {
+  const catalogue = [
+    { ...profile, slug: 'toni', name: 'Toni', kind: 'Herd', status: 'Retained' },
+    { ...profile, slug: 'fendi', name: 'Fendi', dam: 'Toni' },
+  ];
+  const page = await loadApp({ catalogue })('app/animals/[slug]/page.tsx').default({ params: Promise.resolve({ slug: 'toni' }) });
+  const html = renderToStaticMarkup(page);
+  assert.match(html, /Offspring/);
+  assert.match(html, /href="\/animals\/fendi"/);
+});
+
+test('offspring already entered manually are not listed twice', async () => {
+  const catalogue = [
+    { ...profile, slug: 'lil-sherm', name: 'Lil Sherm', kind: 'Herd', status: 'Retained', offspring: ['Billie'] },
+    { ...profile, slug: 'billie', name: 'Billie', dam: 'Lil Sherm' },
+  ];
+  const page = await loadApp({ catalogue })('app/animals/[slug]/page.tsx').default({ params: Promise.resolve({ slug: 'lil-sherm' }) });
+  const html = renderToStaticMarkup(page);
+  assert.equal((html.match(/href="\/animals\/billie"/g) || []).length, 1);
+});
